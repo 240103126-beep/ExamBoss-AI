@@ -73,3 +73,31 @@ PDF.js и Mammoth поставляются из npm с собственными 
 повторение ошибок, сопоставление, таймер, дуэли, награды и изоляцию аккаунтов.
 В браузере проверены 60 → 40 → 20 HP, смена слизня на волка и награда 6 монет,
 сопоставление, PDF/DOCX и мобильный магазин. Реальные ИИ и платежи не тестировались.
+
+## Learning Studio update (current behavior supersedes the earlier notes)
+
+- 18 original illustrated heroes, 10 illustrated pets, 24 opponents in 8 locations.
+- Exact 5/10/15/20 question generation and session selection; demo bank now has
+  20 questions in each language. Questions are never presented as AI-generated
+  unless the provider actually produced them.
+- The owner chose Gemini 3.1 Flash-Lite (free API tier). AI_PROVIDER=gemini;
+  GEMINI_API_KEY must be configured as a server secret. No paid-provider fallback.
+  Free-tier quotas and Google's data-use terms apply.
+- An OpenAI key was securely created, but a live request returned billing_not_active.
+  It is not used while Gemini is selected. Secrets are excluded from Git and archives.
+- Structured generation validation, bounded AI requests, deck/run translation caches,
+  progress-preserving language changes and explicit provider error handling.
+- Know / Don't know / Show answer cards, post-session mistake review and targeted retry.
+- Other learning modes award 3-12 coins per completed session, up to three rewarded
+  sessions per mode per day. Duplicate requests cannot mint extra rewards.
+- Backpack: buy during play, heal, block a mistake, eliminate distractors or add time.
+- Registration password confirmation, show/hide password, hashed recovery codes,
+  account recovery, password changes and revocation of old sessions.
+  Email is not collected; recovery uses the saved recovery code.
+- Daily streak uses the profile timezone. Daily target: 10 answers.
+- Focus timer: 5/15/25 minutes; it does not award idle coins.
+- Added web/art.js, web/studio.js, worker/studio.js and worker/demo-bank.js.
+- Integration tests use real SQLite plus an explicit mocked Gemini response for schema,
+  translations, caching and quota failures. Live Gemini needs its own configured key.
+- Browser QA verified new art, 5-card session, 10-coin completion reward, mistake review,
+  RU-to-EN question change and in-battle elixir purchase/use restoring 80 to 100 HP.

@@ -10,3 +10,5 @@ cp -R drizzle dist/.openai/drizzle
 node --input-type=module --check < dist/server/index.js
 node --check web/app.js
 node --check web/learnly.js
+node --check web/art.js
+node --check web/studio.js
