@@ -1,28 +1,42 @@
-# Sites Worker ESM starter
+StudyQuest
 
-Use this starter for a static microsite, click counter, or simple internal UI whose state is browser-scoped. It has no dependencies and needs no install.
+Учебная игра: лекции, тесты с монстрами и боссом, карточки, 6 героев,
+серверные монеты и XP, друзья по коду, прогресс, RU / KZ / EN.
 
-Edit `worker/index.js`, then publish through the Sites hosting workflow with this starter's build and validation in `commands`.
+Статус этой версии
+- Вход в опубликованную версию через ChatGPT (Sites identity).
+- Отдельного логина/пароля нет: Sites управляет авторизацией.
+- По умолчанию сайт приватный: доступен только владельцу.
+- ИИ интеграция подготовлена, но требует OPENAI_API_KEY на сервере.
+- Файлы: TXT и MD либо вставка текста; PDF/DOCX напрямую не разбираются.
+- Вложения и ответы из исходной общей переписки были недоступны.
+- Скины пока представлены шестью визуально различными героями.
 
-The build copies only `worker/index.js` and `.openai/hosting.json`. Do not add standalone asset files. Embed any essential raster bytes in `worker/index.js` and serve or reference them as a data URL.
+Структура
+web/ — интерфейс и переводы
+worker/backend.js — сервер, D1, Responses API
+worker/index.js — собранный Worker с интерфейсом
+.openai/hosting.json — Sites и D1 binding
+drizzle/ — схема базы
+scripts/build.sh — сборка
+scripts/test.mjs — тесты серверных сценариев
+scripts/local-server.mjs — локальная проверка с тестовым профилем, Node 25+
 
-Pass these argument arrays as `commands`:
+Сборка и тесты
+bash scripts/build.sh
+node scripts/test.mjs
+node scripts/validate-artifact.mjs
 
-```json
-[
-  ["bash", "scripts/build.sh"],
-  ["node", "scripts/validate-artifact.mjs"]
-]
-```
+Локальная проверка (не production, тестовый пользователь)
+node scripts/local-server.mjs
+Открыть http://127.0.0.1:8765
+Данные локального сервера по умолчанию хранятся в памяти до перезапуска.
+При необходимости задать STUDYQUEST_DB как путь к файлу SQLite.
 
-The deterministic build produces:
-
-```text
-dist/
-├── .openai/
-│   └── hosting.json
-└── server/
-    └── index.js
-```
-
-`dist/server/index.js` is an ES module with a default export containing `fetch(request, env, ctx)`. Edit `worker/index.js`, not the generated file under `dist/`.
+ИИ
+Подключить OpenAI Developers и настроить серверный секрет OPENAI_API_KEY.
+OPENAI_MODEL необязателен. Текущий default: gpt-4.1-mini.
+Ключ не должен попадать в web/, исходники или браузер.
+API: https://developers.openai.com/api/reference/resources/responses/methods/create
+При отсутствии ключа UI явно сообщает, что ИИ не подключён.
+В демонстрационном наборе вопросы заранее подготовлены; это не ИИ-генерация.
