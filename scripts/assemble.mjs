@@ -1,3 +1,3 @@
 import fs from 'node:fs';
-const html=fs.readFileSync('web/index.html','utf8').replace('/*STYLE*/',fs.readFileSync('web/style.css','utf8')).replace('/*SCRIPT*/',fs.readFileSync('web/app.js','utf8'));
-fs.writeFileSync('worker/index.js','const PAGE = '+JSON.stringify(html)+';\n'+fs.readFileSync('worker/backend.js','utf8'));
+const html=fs.readFileSync('web/index.html','utf8').replace('/*STYLE*/',fs.readFileSync('web/style.css','utf8')).replace('/*SCRIPT*/',['web/app.js','web/learnly.js'].map(p=>fs.readFileSync(p,'utf8')).join('\n'));
+fs.writeFileSync('worker/index.js','const PAGE = '+JSON.stringify(html)+';\nconst VENDORS = '+JSON.stringify(Object.fromEntries([['pdf.mjs','node_modules/pdfjs-dist/build/pdf.mjs'],['pdf.worker.mjs','node_modules/pdfjs-dist/build/pdf.worker.mjs'],['mammoth.js','node_modules/mammoth/mammoth.browser.min.js']].map(([name,path])=>[name,fs.readFileSync(path,'utf8')])))+';\n'+['worker/learnly-core.js','worker/duels.js','worker/backend.js'].map(p=>fs.readFileSync(p,'utf8')).join('\n'));

@@ -3,7 +3,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {createServer} from 'node:http';
 import fs from 'node:fs';
 const db=new DatabaseSync(process.env.STUDYQUEST_DB||':memory:');
-if(!db.prepare("SELECT name FROM sqlite_master WHERE name='profiles'").get())db.exec(fs.readFileSync('drizzle/0000_studyquest.sql','utf8'));
+if(!db.prepare("SELECT name FROM sqlite_master WHERE name='profiles'").get()){for(const f of fs.readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())db.exec(fs.readFileSync('drizzle/'+f,'utf8'))}
 const wrap=(sql,args=[])=>({bind(...a){return wrap(sql,a)},async first(){return db.prepare(sql).get(...args)||null},async all(){return {results:db.prepare(sql).all(...args)}},async run(){const r=db.prepare(sql).run(...args);return {meta:{changes:Number(r.changes)}}}});
 const env={DB:{prepare:wrap,async batch(stmts){db.exec('BEGIN');try{let res=[];for(const s of stmts)res.push(await s.run());db.exec('COMMIT');return res}catch(e){db.exec('ROLLBACK');throw e}}}};
 const source=fs.readFileSync('dist/server/index.js','utf8');const worker=(await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))).default;

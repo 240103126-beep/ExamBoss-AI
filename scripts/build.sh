@@ -9,3 +9,4 @@ cp .openai/hosting.json dist/.openai/hosting.json
 cp -R drizzle dist/.openai/drizzle
 node --input-type=module --check < dist/server/index.js
 node --check web/app.js
+node --check web/learnly.js
