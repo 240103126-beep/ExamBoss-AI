@@ -101,3 +101,19 @@ PDF.js и Mammoth поставляются из npm с собственными 
   translations, caching and quota failures. Live Gemini needs its own configured key.
 - Browser QA verified new art, 5-card session, 10-coin completion reward, mistake review,
   RU-to-EN question change and in-battle elixir purchase/use restoring 80 to 100 HP.
+
+## Study Garden update
+
+Learnly now includes 20 cute heroes, 12 companions, 36 opponents and 12 illustrated locations. Source artwork and exact built-in ImageGen prompts are in `assets/source` and `assets/cute/prompts.json`. Runtime images are optimized WebP atlases with preserved transparency.
+
+- Cards keep Show answer visible; Know / Don't know work before reveal.
+- Mistake completion is stored per account and deck. Correctly reviewed questions leave the pending set; future errors reopen them.
+- Matching respects the selected 5/10/15/20 count, serves rounds of four, removes correct pairs and explains their meaning.
+- Focus sessions include the owned lecture, hideable reading material and server-saved private notes.
+- Timetable records are private to the account, reject overlapping time slots, show free time from 08:00–22:00 and support restoring removed events.
+- Study tips, a rolling seven-day learning goal, animated sakura/rain/leaves auras and reduced-motion support are included.
+- New rewards: 5-question adventure 5 coins, 10 questions 9, 15 questions 13, 20 questions 18; coins only on opponent defeat. Other completed practice modes give 1–6 coins, capped at three rewarded sessions per mode per day. Daily reward 3, every seventh streak day 12; duel wins 6 with a daily cap of three. Existing balances and purchases are preserved.
+
+Set `AI_PROVIDER=gemini`, `GEMINI_MODEL=gemini-3.1-flash-lite` and server-only `GEMINI_API_KEY`. Real generation and tutoring were verified against Gemini. Free provider quotas can still return a rate limit; lecture drafts stay in the form. Never commit `.env.local` or API keys.
+
+Run `npm run build`, `node scripts/test.mjs` and `node scripts/validate-artifact.mjs`. The test suite uses an explicit mock only for repeatable provider error/schema checks; those checks are separate from the real browser Gemini smoke test.

@@ -12,3 +12,5 @@ node --check web/app.js
 node --check web/learnly.js
 node --check web/art.js
 node --check web/studio.js
+
+node --check web/growth.js
