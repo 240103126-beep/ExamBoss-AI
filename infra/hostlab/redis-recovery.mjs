@@ -1,0 +1,9 @@
+// Test persistence in a separate synthetic queue; production user state is untouched.
+import fs from 'node:fs';import {execFileSync} from 'node:child_process';
+const p='work/private-deploy/',ssh=['-i',p+'learnly-hostlab-ed25519','-o','IdentitiesOnly=yes','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+p+'known_hosts','root@157.228.75.38'];
+const remote=cmd=>execFileSync('ssh',[...ssh,cmd],{encoding:'utf8',timeout:120000}),quote=s=>"'"+s.replaceAll("'","'\\''")+"'",id='probe-'+Date.now();
+const prefix="import {Queue} from 'bullmq'; const q=new Queue('learnly-recovery-drill',{connection:{host:'redis',password:process.env.REDIS_PASSWORD,maxRetriesPerRequest:1}});";
+const node=code=>remote('k3s kubectl -n learnly-hostlab exec deployment/oncall -- node --input-type=module -e '+quote(prefix+code));
+node("await q.add('synthetic',{probe:true},{jobId:'"+id+"'});await q.close();");const started=Date.now();let persisted=false;
+try{remote('k3s kubectl -n learnly-hostlab rollout restart deployment/redis && k3s kubectl -n learnly-hostlab rollout status deployment/redis --timeout=90s');const result=node("const j=await q.getJob('"+id+"');console.log(JSON.stringify({persisted:!!j&&j.data.probe===true}));await q.close();");persisted=JSON.parse(result.trim()).persisted;if(!persisted)throw Error('Synthetic queued job was not recovered')}finally{node("const j=await q.getJob('"+id+"');if(j)await j.remove();await q.close();")}
+const proof={at:new Date().toISOString(),scope:'synthetic queue on the live private Redis; no user jobs removed',fault:'restart Redis pod with persistent AOF PVC',queuedJobPersisted:persisted,recoverySeconds:Math.round((Date.now()-started)/1000),productionAppStopped:false};fs.writeFileSync('docs/infra/evidence/redis-recovery.json',JSON.stringify(proof,null,2)+'\n');console.log(JSON.stringify(proof));

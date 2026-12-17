@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-17T23:41:40.072Z",
+  "image": "learnly:6c637095a62ffd334e6e06746b3187782fad51dc",
+  "scope": "isolated deployment on the real K3s cluster; synthetic SQLite only; no production DB or API credentials",
+  "fault": "delete isolated app pod",
+  "recoverySeconds": 6,
+  "productionStopped": false
+}

@@ -30,6 +30,7 @@ jobs:
       DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/learnly_benchmark
       APP_ORIGIN: http://127.0.0.1:8766
       NODE_ENV: test
+      CONTRACT_ENFORCE: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
