@@ -14,3 +14,5 @@ node --check web/art.js
 node --check web/studio.js
 
 node --check web/growth.js
+
+node --check web/planner.js

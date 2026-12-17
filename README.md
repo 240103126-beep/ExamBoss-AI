@@ -117,3 +117,13 @@ Learnly now includes 20 cute heroes, 12 companions, 36 opponents and 12 illustra
 Set `AI_PROVIDER=gemini`, `GEMINI_MODEL=gemini-3.1-flash-lite` and server-only `GEMINI_API_KEY`. Real generation and tutoring were verified against Gemini. Free provider quotas can still return a rate limit; lecture drafts stay in the form. Never commit `.env.local` or API keys.
 
 Run `npm run build`, `node scripts/test.mjs` and `node scripts/validate-artifact.mjs`. The test suite uses an explicit mock only for repeatable provider error/schema checks; those checks are separate from the real browser Gemini smoke test.
+
+## Planner and focus update
+
+- The hero catalogue defaults to ascending price and supports descending order. Atlas viewports isolate the ranger/wolf from neighbouring fragments and retain the mage hat and phoenix wing.
+- A shared account-saved study topic is available throughout learning. The session launcher lets learners choose a lecture/deck, mode and valid question count before starting. Focus, tutoring, timetable events and duel invitations use the same topic selection. Tutor conversations stay separate per topic.
+- The planner has day/week views, date navigation, kind filters, editable events, comments, adjustable day boundaries and calculated free slots. Edits use revisions; writes and restorations check overlaps atomically. Removed events remain recoverable.
+- Focus sessions have a study goal, 5/15/25/45-minute durations, server-saved pause/resume, history, a five-minute break, readable passages, hide-to-recall and automatically saved private notes. The timer continues across reloads. Focus time does not award idle coins.
+- After 12 locations / 36 opponents the journey shows its finale, then starts the next numbered round. Questions are shuffled on later rounds, with the same rewards and preserved account progress. Completing an older parallel run cannot skip the next location.
+
+Validation includes SQLite-backed API integration checks, ownership/revision/overlap cases, focus clock and pause recovery, full-round progression, browser topic-to-question checks, editing a real local schedule event, restoring paused focus and notes after reload, the final-location victory screen, mobile layout and sprite inspection. Named QA data stays outside the source checkout.
