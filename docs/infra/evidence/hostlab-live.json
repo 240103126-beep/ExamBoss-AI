@@ -1,0 +1,32 @@
+{
+  "recordedAt": "2026-12-17T21:18:14.673668+00:00",
+  "url": "https://nurmakhanulyadil.hlab.kz",
+  "runtimeSource": "42efe02b01f999111a8fd0e9ec1b39d0ffded8c9",
+  "platform": "single-node K3s / Ubuntu 24.04 / PostgreSQL 17.12",
+  "verified": [
+    "valid HTTPS and readiness",
+    "synthetic registration, profile, private avatar and battle replay rejection",
+    "one actual Gemini generation with exact lecture citation",
+    "password login, profile and avatar after pod replacement",
+    "local PostgreSQL backup restored into disposable database; aggregates matched",
+    "Prometheus collector and node targets up; Grafana database ok"
+  ],
+  "controlledTrace": {
+    "traceId": "9f2daab61ed24b2eaab8910f1e629663",
+    "spanNames": [
+      "HTTP GET /api/state",
+      "db.execute",
+      "db.query",
+      "pg-pool.connect",
+      "pg.query:SELECT learnly",
+      "pg.query:UPDATE learnly"
+    ]
+  },
+  "limitations": [
+    "separate database; original Cloudflare accounts not migrated",
+    "provider subdomain, not purchased domain",
+    "single VPS; no off-host backup verified",
+    "no phone alert delivery or large concurrency claim",
+    "deployment completed after course deadline"
+  ]
+}

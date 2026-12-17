@@ -1,0 +1,354 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: otel-config
+  namespace: learnly-hostlab
+data:
+  config.yaml: "receivers:\n  otlp:\n    protocols:\n      http:\n        endpoint:\
+    \ 0.0.0.0:4318\n      grpc:\n        endpoint: 0.0.0.0:4317\nprocessors:\n  memory_limiter:\n\
+    \    check_interval: 1s\n    limit_mib: 128\n    spike_limit_mib: 32\n  attributes/privacy:\n\
+    \    actions:\n    - key: http.request.header.cookie\n      action: delete\n \
+    \   - key: http.request.header.authorization\n      action: delete\n    - key:\
+    \ db.statement\n      action: delete\n    - key: db.query.text\n      action:\
+    \ delete\n    - key: db.query.parameters\n      action: delete\n    - key: url.full\n\
+    \      action: delete\n    - key: http.url\n      action: delete\n    - key: http.target\n\
+    \      action: delete\n    - key: exception.stacktrace\n      action: delete\n\
+    \    - key: client.address\n      action: delete\n    - key: network.peer.address\n\
+    \      action: delete\n    - key: net.peer.ip\n      action: delete\n    - key:\
+    \ net.sock.peer.addr\n      action: delete\n    - key: http.client_ip\n      action:\
+    \ delete\n    - key: user_agent.original\n      action: delete\n    - key: http.user_agent\n\
+    \      action: delete\n  batch:\n    timeout: 5s\n    send_batch_size: 256\nexporters:\n\
+    \  prometheus:\n    endpoint: 0.0.0.0:8889\n  debug:\n    verbosity: detailed\n\
+    \    sampling_initial: 10\n    sampling_thereafter: 100\nextensions:\n  health_check:\n\
+    \    endpoint: 0.0.0.0:13133\nservice:\n  extensions:\n  - health_check\n  pipelines:\n\
+    \    metrics:\n      receivers:\n      - otlp\n      processors:\n      - memory_limiter\n\
+    \      - batch\n      exporters:\n      - prometheus\n    traces:\n      receivers:\n\
+    \      - otlp\n      processors:\n      - memory_limiter\n      - attributes/privacy\n\
+    \      - batch\n      exporters:\n      - debug\n"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: learnly-hostlab
+data:
+  prometheus.yml: "global:\n  scrape_interval: 15s\n  evaluation_interval: 15s\nrule_files:\n\
+    - /etc/prometheus/alerts.yml\nscrape_configs:\n- job_name: learnly-otel\n  static_configs:\n\
+    \  - targets:\n    - otel-collector:8889\n- job_name: hostlab-node\n  static_configs:\n\
+    \  - targets:\n    - 10.42.0.1:9100\n"
+  alerts.yml: "groups:\n- name: learnly\n  rules:\n  - alert: LearnlyHighErrorRate\n\
+    \    expr: sum(rate(learnly_http_requests_total{status=~\"5..\"}[2m])) / clamp_min(sum(rate(learnly_http_requests_total[2m])),\n\
+    \      0.001) > 0.02\n    for: 30s\n    labels:\n      severity: critical\n  \
+    \  annotations:\n      summary: Learnly 5xx ratio above 2 percent\n  - alert:\
+    \ LearnlyHighLatency\n    expr: histogram_quantile(0.95, sum(rate(learnly_http_duration_ms_bucket[2m]))\n\
+    \      by (le)) > 1500\n    for: 30s\n    labels:\n      severity: warning\n \
+    \   annotations:\n      summary: API p95 above 1500ms\n"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-provisioning
+  namespace: learnly-hostlab
+data:
+  datasources.yaml: "apiVersion: 1\ndatasources:\n- name: Learnly Prometheus\n  uid:\
+    \ learnly-prom\n  type: prometheus\n  access: proxy\n  url: http://prometheus:9090\n\
+    \  isDefault: true\n  editable: false\n"
+  dashboards.yaml: "apiVersion: 1\nproviders:\n- name: Learnly\n  orgId: 1\n  type:\
+    \ file\n  disableDeletion: true\n  options:\n    path: /var/lib/grafana/dashboards\n"
+  learnly.json: '{"title": "Learnly HostLab RED and USE", "uid": "learnly-hostlab",
+    "schemaVersion": 39, "version": 1, "refresh": "15s", "panels": [{"id": 1, "title":
+    "API request rate", "type": "timeseries", "datasource": {"type": "prometheus",
+    "uid": "learnly-prom"}, "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8}, "targets":
+    [{"refId": "A", "expr": "sum(rate(learnly_http_requests_total[2m]))"}], "fieldConfig":
+    {"defaults": {"unit": "reqps"}, "overrides": []}}, {"id": 2, "title": "API 5xx
+    ratio", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "learnly-prom"},
+    "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8}, "targets": [{"refId": "A", "expr":
+    "sum(rate(learnly_http_requests_total{status=~\"5..\"}[2m])) / clamp_min(sum(rate(learnly_http_requests_total[2m])),0.001)"}],
+    "fieldConfig": {"defaults": {"unit": "percentunit"}, "overrides": []}}, {"id":
+    3, "title": "API p95", "type": "timeseries", "datasource": {"type": "prometheus",
+    "uid": "learnly-prom"}, "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8}, "targets":
+    [{"refId": "A", "expr": "histogram_quantile(0.95,sum(rate(learnly_http_duration_ms_bucket[2m]))
+    by (le))"}], "fieldConfig": {"defaults": {"unit": "ms"}, "overrides": []}}, {"id":
+    4, "title": "VPS CPU utilization", "type": "timeseries", "datasource": {"type":
+    "prometheus", "uid": "learnly-prom"}, "gridPos": {"x": 12, "y": 8, "w": 12, "h":
+    8}, "targets": [{"refId": "A", "expr": "1-avg(rate(node_cpu_seconds_total{mode=\"idle\"}[2m]))"}],
+    "fieldConfig": {"defaults": {"unit": "percentunit"}, "overrides": []}}, {"id":
+    5, "title": "VPS memory utilization", "type": "timeseries", "datasource": {"type":
+    "prometheus", "uid": "learnly-prom"}, "gridPos": {"x": 0, "y": 16, "w": 12, "h":
+    8}, "targets": [{"refId": "A", "expr": "1-node_memory_MemAvailable_bytes/node_memory_MemTotal_bytes"}],
+    "fieldConfig": {"defaults": {"unit": "percentunit"}, "overrides": []}}, {"id":
+    6, "title": "VPS filesystem available", "type": "timeseries", "datasource": {"type":
+    "prometheus", "uid": "learnly-prom"}, "gridPos": {"x": 12, "y": 16, "w": 12, "h":
+    8}, "targets": [{"refId": "A", "expr": "node_filesystem_avail_bytes{mountpoint=\"/\",fstype!=\"rootfs\"}"}],
+    "fieldConfig": {"defaults": {"unit": "bytes"}, "overrides": []}}], "time": {"from":
+    "now-1h", "to": "now"}}'
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: prometheus-data
+  namespace: learnly-hostlab
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: grafana-data
+  namespace: learnly-hostlab
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-collector
+  namespace: learnly-hostlab
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: otel-collector
+  template:
+    metadata:
+      labels:
+        app: otel-collector
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: otel-collector
+        image: otel/opentelemetry-collector-contrib:0.167.0
+        args:
+        - --config=/etc/otel/config.yaml
+        ports:
+        - name: otlp
+          containerPort: 4318
+        - name: metrics
+          containerPort: 8889
+        - name: health
+          containerPort: 13133
+        resources:
+          requests:
+            cpu: 50m
+            memory: 96Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: config
+          mountPath: /etc/otel
+          readOnly: true
+      volumes:
+      - name: config
+        configMap:
+          name: otel-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: otel-collector
+  namespace: learnly-hostlab
+spec:
+  type: ClusterIP
+  selector:
+    app: otel-collector
+  ports:
+  - name: otlp
+    port: 4318
+    targetPort: 4318
+  - name: metrics
+    port: 8889
+    targetPort: 8889
+  - name: grpc
+    port: 4317
+    targetPort: 4317
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  namespace: learnly-hostlab
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: prometheus
+        image: prom/prometheus:v3.17.0
+        args:
+        - --config.file=/etc/prometheus/prometheus.yml
+        - --storage.tsdb.path=/prometheus
+        - --storage.tsdb.retention.time=2d
+        - --storage.tsdb.retention.size=1GB
+        ports:
+        - name: http
+          containerPort: 9090
+        resources:
+          requests:
+            cpu: 50m
+            memory: 96Mi
+          limits:
+            cpu: 500m
+            memory: 384Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: config
+          mountPath: /etc/prometheus
+          readOnly: true
+        - name: data
+          mountPath: /prometheus
+        readinessProbe:
+          httpGet:
+            path: /-/ready
+            port: 9090
+          initialDelaySeconds: 5
+          periodSeconds: 5
+      volumes:
+      - name: config
+        configMap:
+          name: prometheus-config
+      - name: data
+        persistentVolumeClaim:
+          claimName: prometheus-data
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        fsGroup: 65534
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+  namespace: learnly-hostlab
+spec:
+  type: ClusterIP
+  selector:
+    app: prometheus
+  ports:
+  - name: http
+    port: 9090
+    targetPort: 9090
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: learnly-hostlab
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: grafana
+        image: grafana/grafana:13.4.0
+        args: []
+        ports:
+        - name: http
+          containerPort: 3000
+        resources:
+          requests:
+            cpu: 50m
+            memory: 96Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: data
+          mountPath: /var/lib/grafana
+        - name: config
+          mountPath: /etc/grafana/provisioning/datasources/datasources.yaml
+          subPath: datasources.yaml
+          readOnly: true
+        - name: config
+          mountPath: /etc/grafana/provisioning/dashboards/dashboards.yaml
+          subPath: dashboards.yaml
+          readOnly: true
+        - name: config
+          mountPath: /var/lib/grafana/dashboards/learnly.json
+          subPath: learnly.json
+          readOnly: true
+        env:
+        - name: GF_USERS_ALLOW_SIGN_UP
+          value: 'false'
+        - name: GF_AUTH_ANONYMOUS_ENABLED
+          value: 'false'
+        - name: GF_ANALYTICS_REPORTING_ENABLED
+          value: 'false'
+        - name: GF_ANALYTICS_CHECK_FOR_UPDATES
+          value: 'false'
+        envFrom:
+        - secretRef:
+            name: grafana-auth
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: grafana-data
+      - name: config
+        configMap:
+          name: grafana-provisioning
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 472
+        fsGroup: 472
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: learnly-hostlab
+spec:
+  type: ClusterIP
+  selector:
+    app: grafana
+  ports:
+  - name: http
+    port: 3000
+    targetPort: 3000
