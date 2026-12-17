@@ -11,13 +11,14 @@
     "typecheck": "tsc --noEmit --strict web/api-types.d.ts --skipLibCheck --lib ES2022,DOM",
     "test:e2e": "playwright test",
     "security": "node scripts/qa/secrets.mjs",
-    "check": "npm run build && npm test && npm run contract && npm run typecheck && npm run test:postgres && npm run security && npm run test:evals && npm run test:resources && node scripts/qa/evidence.mjs && node scripts/test-oncall.mjs && npm run test:restore && npm run test:runtime-storage && npm run test:offhost",
+    "check": "npm run build && npm test && npm run contract && npm run typecheck && npm run test:postgres && npm run security && npm run test:evals && npm run test:resources && node scripts/qa/evidence.mjs && node scripts/test-oncall.mjs && npm run test:restore && npm run test:runtime-storage && npm run test:offhost && npm run test:telegram",
     "start": "node runtime/server.mjs",
     "test:evals": "node scripts/test-grounding.mjs",
     "test:resources": "node scripts/test-resources.mjs",
     "test:restore": "node scripts/test-restore.mjs",
     "test:runtime-storage": "node scripts/test-runtime-storage.mjs",
-    "test:offhost": "node infra/hostlab/offhost-backup.mjs --self-test"
+    "test:offhost": "node infra/hostlab/offhost-backup.mjs --self-test",
+    "test:telegram": "node scripts/test-telegram.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1192.0",
