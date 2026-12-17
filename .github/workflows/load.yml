@@ -17,6 +17,19 @@ jobs:
   hybrid:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17.12
+        env:
+          POSTGRES_DB: learnly_benchmark
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ['127.0.0.1:5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/learnly_benchmark
+      APP_ORIGIN: http://127.0.0.1:8766
+      NODE_ENV: test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,6 +41,7 @@ jobs:
       - name: Start isolated app with metered APIs disabled
         run: |
           mkdir -p load-results
+          node runtime/server.mjs --migrate
           node runtime/server.mjs > load-results/runtime.jsonl 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8766/health/ready && break; sleep 1; done
       - name: Run configured hybrid tiers

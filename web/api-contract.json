@@ -1,5 +1,5 @@
 {
-  "sha256": "8ec973f68c982bfd0b66cc9d3025ab707f981b1016bbd1f50635fd59161061e5",
+  "sha256": "32f52fb1ebc0941391b074bc3a971c2a36cf09c7f12b069b9596b74467c02553",
   "paths": [
     "/api/answer",
     "/api/auth/change",

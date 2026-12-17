@@ -1,0 +1,7 @@
+import fs from 'node:fs';import path from 'node:path';
+export function applyEdits(root,edits){
+ if(!Array.isArray(edits)||!edits.length||edits.length>3)throw Error('INVALID_PATCH');const prepared=[],seen=new Set();
+ for(const e of edits){if(typeof e.path!=='string'||!/^(docs|web|worker|scripts|tests)\/[a-zA-Z0-9_./-]+$/.test(e.path)||e.path.includes('..')||e.path==='worker/index.js'||e.path.includes('.env')||path.basename(e.path)==='AGENTS.md'||seen.has(e.path))throw Error('PATCH_BOUNDARY');seen.add(e.path);const dest=path.resolve(root,e.path);let parent=path.dirname(dest);while(!fs.existsSync(parent))parent=path.dirname(parent);if(!fs.realpathSync(parent).startsWith(fs.realpathSync(root)+path.sep)&&fs.realpathSync(parent)!==fs.realpathSync(root))throw Error('PATCH_ESCAPE');if(fs.existsSync(dest)&&fs.lstatSync(dest).isSymbolicLink())throw Error('PATCH_SYMLINK');let content;
+ if(fs.existsSync(dest)){if(typeof e.find!=='string'||e.find.length<4||typeof e.replace!=='string'||Buffer.byteLength(e.find)+Buffer.byteLength(e.replace)>24000)throw Error('TARGETED_EDIT_REQUIRED');const old=fs.readFileSync(dest,'utf8');if(old.split(e.find).length!==2)throw Error('EXACT_MATCH_REQUIRED');content=old.replace(e.find,e.replace)}else{if(typeof e.content!=='string'||!e.content||Buffer.byteLength(e.content)>30000)throw Error('PATCH_BOUNDARY');content=e.content}prepared.push([dest,content]);}
+ for(const[dest,content]of prepared){fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,content)}
+}

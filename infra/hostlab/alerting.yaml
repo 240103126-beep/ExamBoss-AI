@@ -112,7 +112,7 @@ spec:
         - name: GEMINI_API_KEY
           valueFrom: {secretKeyRef: {name: learnly-runtime, key: GEMINI_API_KEY}}
         - name: GEMINI_MODEL
-          valueFrom: {secretKeyRef: {name: learnly-runtime, key: GEMINI_MODEL}}
+          valueFrom: {secretKeyRef: {name: learnly-runtime, key: GEMINI_MODEL, optional: true}}
         resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: 500m, memory: 256Mi}}
         securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
         readinessProbe: {httpGet: {path: /health, port: 9099}, periodSeconds: 5}

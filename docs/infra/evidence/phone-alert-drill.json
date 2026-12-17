@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-17T23:19:02.993Z",
+  "event": "phone_alert_delivered",
+  "drill": true,
+  "status": "firing",
+  "diagnosisMode": "ai-assisted",
+  "evidence": {
+    "observedAt": "2026-12-17T23:19:00.529Z",
+    "metrics": {
+      "ready": 1,
+      "probeMs": 6,
+      "errorRatio": 0
+    },
+    "release": "6c637095a62ffd334e6e06746b3187782fad51dc"
+  },
+  "traceId": "b22c250661c3433f53588b10cf7169ff",
+  "elapsedMs": 2490,
+  "pipeline": "Prometheus synthetic rule -> Alertmanager -> authenticated webhook -> Redis/BullMQ -> read-only AI diagnosis -> Telegram",
+  "drillSeconds": 28.32,
+  "productionStopped": false
+}
