@@ -14,6 +14,8 @@ docker save "$image" | k3s ctr images import - > /etc/learnly/image-import.log 2
 k3s kubectl create namespace learnly-hostlab --dry-run=client -o yaml | k3s kubectl apply -f -
 k3s kubectl -n learnly-hostlab create secret generic postgres-auth --from-env-file=/etc/learnly/postgres.env --dry-run=client -o yaml | k3s kubectl apply -f -
 k3s kubectl -n learnly-hostlab create secret generic learnly-runtime --from-env-file=/etc/learnly/runtime.env --dry-run=client -o yaml | k3s kubectl apply -f -
+k3s kubectl -n learnly-hostlab create secret generic grafana-auth --from-env-file=/etc/learnly/grafana.env --dry-run=client -o yaml | k3s kubectl apply -f -
+k3s kubectl apply -f infra/hostlab/observability.yaml
 k3s kubectl apply -f infra/hostlab/database.yaml
 k3s kubectl -n learnly-hostlab rollout status statefulset/postgres --timeout=180s
 sed -e "s|IMAGE_PLACEHOLDER|$image|g" -e "s|MIGRATION_PLACEHOLDER|$job|g" infra/hostlab/migrate.yaml | k3s kubectl apply -f -
@@ -25,9 +27,14 @@ if ! k3s kubectl -n learnly-hostlab rollout status deployment/learnly --timeout=
 fi
 curl -fsS --max-time 10 http://127.0.0.1:30080/health/ready
 sed "s|DOMAIN_PLACEHOLDER|$APP_DOMAIN|g" infra/hostlab/Caddyfile > /etc/learnly/Caddyfile.next
-caddy validate --config /etc/learnly/Caddyfile.next --adapter caddyfile
+install -d -o caddy -g caddy -m 750 /var/log/caddy
+touch /var/log/caddy/learnly.jsonl
+chown caddy:caddy /var/log/caddy/learnly.jsonl
+chmod 640 /var/log/caddy/learnly.jsonl
+bash infra/hostlab/enable-proxy-tracing.sh
+/usr/local/bin/caddy validate --config /etc/learnly/Caddyfile.next --adapter caddyfile
 cp /etc/caddy/Caddyfile /etc/learnly/Caddyfile.previous
 install -m 644 /etc/learnly/Caddyfile.next /etc/caddy/Caddyfile
-systemctl reload caddy
+systemctl restart caddy
 curl -fsS --retry 6 --retry-delay 3 --retry-all-errors --max-time 15 "https://$APP_DOMAIN/health/ready"
 printf '\nDeployed source %s on https://%s\n' "$SOURCE_COMMIT" "$APP_DOMAIN"

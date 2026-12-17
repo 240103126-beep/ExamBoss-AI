@@ -1,4 +1,7 @@
 DOMAIN_PLACEHOLDER {
+  tracing {
+    span learnly.proxy
+  }
   encode zstd gzip
   request_body {
     max_size 300KB
