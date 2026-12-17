@@ -32,7 +32,7 @@
   Для внедрения нужен выбранный платёжный провайдер, аккаунт продавца, валюта и цены,
   подтверждённые сервером платежи/webhook и управление подписками.
 - Старый бинарный DOC и сканы PDF без текста требуют конвертации/OCR.
-- Сброс забытого пароля и подтверждение электронной почты пока не реализованы.
+- Подтверждение контактов по SMS/email требует отдельного сервиса отправки. Восстановление работает по резервному коду.
 
 ## Разработка
 
@@ -127,3 +127,12 @@ Run `npm run build`, `node scripts/test.mjs` and `node scripts/validate-artifact
 - After 12 locations / 36 opponents the journey shows its finale, then starts the next numbered round. Questions are shuffled on later rounds, with the same rewards and preserved account progress. Completing an older parallel run cannot skip the next location.
 
 Validation includes SQLite-backed API integration checks, ownership/revision/overlap cases, focus clock and pause recovery, full-round progression, browser topic-to-question checks, editing a real local schedule event, restoring paused focus and notes after reload, the final-location victory screen, mobile layout and sprite inspection. Named QA data stays outside the source checkout.
+
+## Profile and contact registration update
+
+- Registration accepts a phone number or email and a password (10–128 characters), with password confirmation and an 18+ confirmation. Existing usernames keep working. Contacts are explicitly unverified: no SMS/email sender is configured.
+- Profile includes nickname, optional date of birth, private bio, timezone, friend code, six free hero avatars and custom photos. Photos are cropped in the browser to a 512px JPEG; the server stores them in private R2 storage. Only the owner and added friends may fetch them.
+- Contact changes require the current password. Duplicate normalized contacts are rejected. Recovery uses a hashed reserve code; changing/recovering a password revokes earlier sessions.
+- Migration 0005 only adds schema and preserves existing accounts, wallets, heroes, lectures and notes. Profile/contact/avatar revisions protect concurrent updates.
+- Local QA R2 files use STUDYQUEST_BUCKET; production requires the BUCKET binding in .openai/hosting.json. Never publish local QA database files or uploads.
+- Run `node scripts/test-upgrade.mjs` in addition to the integration suite to check migration of legacy accounts. Browser QA covers saved profile fields after reload, presets, photo crop/upload and mobile layout.

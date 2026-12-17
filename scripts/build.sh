@@ -16,3 +16,5 @@ node --check web/studio.js
 node --check web/growth.js
 
 node --check web/planner.js
+
+node --check web/account.js
