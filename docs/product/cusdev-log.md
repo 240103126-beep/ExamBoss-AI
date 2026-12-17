@@ -1,12 +1,9 @@
-# Interview log — recovered evidence
-See research-provenance.md. The 15-interview count is owner-reported and corroborated by the prior conversation aggregate. Individual summaries below are **paraphrases from the earlier assistant**, not raw transcripts or exact quotes.
+# Historical interview records — availability and aggregate
 
-| ID | Date | Persona | Reported past behavior / pain | Workaround / spend | Commitment |
-|---|---|---|---|---|---|
-| I01 | 2026-12-15 | SDU, year 3, SITAM | 1–2 weeks preparing; rote learning felt boring; forgotten topics and weak-topic detection | ChatGPT, Quizlet, textbooks; 0 KZT | Agreed to pilot |
-| I02 | 2026-12-15 | KBTU, year 3, business | Four days preparing; too much memorization time | ChatGPT, prior Kahoot; $20 mentioned, purpose/period unclear | Agreed to testing; material not confirmed |
-| I03 | 2026-12-15 | IITU, year 3, engineering | Three days preparing; missing interactive hints | Claude, Kahoot; $20, period unclear | Agreed to testing |
-| I04 | 2026-12-16 | SDU, year 3, engineering | 3–4 hours preparing; insufficient time, repetitive apps, free AI limits | ChatGPT, Quizlet; occasional AI subscription | Preliminary agreement |
-| I05–I15 | Dates unavailable in shared aggregate | Further respondents across six universities | Included in the aggregate; individual transcripts not recovered | No fabricated per-person allocation | Aggregate includes preliminary testing agreements |
+The owner supplied all 15 numbered written interview records from 15–16 December 2026 and earlier prototype group feedback. They were reviewed locally. Full answers, interviewer names and per-person university/course/spending combinations are not published in this public repository. The original-file SHA256 manifest records provenance without participant information.
 
-Aggregate distribution and counts are in research-provenance.md. Team must supply original anonymized notes for I05–I15 before this can be graded as a complete 15-row primary-source log. Nothing here asserts the interviews did not happen.
+Reported aggregate: 15 interviews across six universities, all 15 reporting some forgetting of material; 14 reporting some AI experience; the supplied summary reports six with past learning/AI expenditure. These are historical team records, not newly conducted interviews or independent verification. I02 contains inconsistent spending and pilot-consent wording, so summary counts should be interpreted with that caveat.
+
+Recurring themes: repetitive preparation, difficulty prioritizing material, limited time, weak-topic detection, explanations, reliable lecture-based questions and motivation. The supplied pilot report describes group feedback from five students. Five overlapping JSON exports still do not establish five independent sessions. Pricing suggestions are not paid commitments.
+
+The earlier missing-written-record gap is closed locally. A complete public transcript set requires a separately approved privacy-safe release; no full participant record is included here.

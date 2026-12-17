@@ -2,7 +2,7 @@
 
 | Area | Completed / evidenced | Remaining |
 |---|---|---|
-| Product | Historical 15-interview aggregate; four individual summaries; original pilot hashes and deduplication | Original notes for 11 respondents; three independent demand/WTP experiments; external activation, LOIs, retention and outreach proof |
+| Product | Historical 15-interview aggregate; 15 supplied historical written records; original pilot hashes and deduplication | three independent demand/WTP experiments; external activation, LOIs, retention and outreach proof |
 | Development | 43-route contract inventory; integration, PG/PGlite, source-grounding and resilient-resource tests; four browser cases passed prior CI | Strict schemas for every route, full typed client and final CI rerun |
 | Skills and agents | Ten upstream skills installed; three original validated skills; real four-call graph run, 2228 tokens, QA passed | Full native skill runs; actual phone-triggered dev deployment and dollar billing receipt |
 | APIs | Gemini, Wikipedia and Open Library; retry/cache/circuit tests | Production telemetry and longer reliability proof |
