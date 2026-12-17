@@ -8,6 +8,11 @@ set -euo pipefail
 image="learnly:$SOURCE_COMMIT"
 job="migrate-${SOURCE_COMMIT:0:12}"
 install -d -m 700 /etc/learnly /var/backups/learnly
+install -m 700 infra/hostlab/backup.sh /usr/local/sbin/learnly-backup
+install -m 700 infra/hostlab/restore-drill.sh /usr/local/sbin/learnly-restore-drill
+install -m 644 infra/hostlab/learnly-backup.service infra/hostlab/learnly-backup.timer /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now learnly-backup.timer
 # No secrets are copied into the build context or image.
 docker build -t "$image" . > /etc/learnly/build.log 2>&1
 docker save "$image" | k3s ctr images import - > /etc/learnly/image-import.log 2>&1
