@@ -1,7 +1,7 @@
 {
   "recordedAt": "2026-12-17T21:18:14.673668+00:00",
   "url": "https://nurmakhanulyadil.hlab.kz",
-  "runtimeSource": "5e0318cd0b0e4f2e08e66bcb4f9d7cb997dc3791",
+  "runtimeSource": "42efe02b01f999111a8fd0e9ec1b39d0ffded8c9",
   "platform": "single-node K3s / Ubuntu 24.04 / PostgreSQL 17.12",
   "verified": [
     "valid HTTPS and readiness",

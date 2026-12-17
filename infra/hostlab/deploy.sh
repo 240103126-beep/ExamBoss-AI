@@ -25,7 +25,7 @@ if ! k3s kubectl -n learnly-hostlab rollout status deployment/learnly --timeout=
   k3s kubectl -n learnly-hostlab rollout undo deployment/learnly || true
   exit 1
 fi
-curl -fsS --max-time 10 http://127.0.0.1:30080/health/ready
+curl -fsS --retry 10 --retry-delay 2 --retry-all-errors --max-time 10 http://127.0.0.1:30080/health/ready
 sed "s|DOMAIN_PLACEHOLDER|$APP_DOMAIN|g" infra/hostlab/Caddyfile > /etc/learnly/Caddyfile.next
 install -d -o caddy -g caddy -m 750 /var/log/caddy
 touch /var/log/caddy/learnly.jsonl
