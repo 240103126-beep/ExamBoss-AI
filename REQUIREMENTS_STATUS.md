@@ -1,9 +1,13 @@
-# Course status — evidence recovery in progress
+# Criteria status — evidence-based, incomplete
 
-New work starts through Issues #1–#6 on issue/1-course-compliance. Earlier direct-main commits are not retroactively issue-first.
+| Area | Completed / evidenced | Remaining |
+|---|---|---|
+| Product | Historical 15-interview aggregate; four individual summaries; original pilot hashes and deduplication | Original notes for 11 respondents; three independent demand/WTP experiments; external activation, LOIs, retention and outreach proof |
+| Development | 43-route contract inventory; integration, PG/PGlite, source-grounding and resilient-resource tests; four browser cases passed prior CI | Strict schemas for every route, full typed client and final CI rerun |
+| Skills and agents | Ten upstream skills installed; three original validated skills; real four-call graph run, 2228 tokens, QA passed | Full native skill runs; actual phone-triggered dev deployment and dollar billing receipt |
+| APIs | Gemini, Wikipedia and Open Library; retry/cache/circuit tests | Production telemetry and longer reliability proof |
+| Load | Actual seven-tier hybrid run with raw metrics and failures documented | Corrected run, representative distributed traffic, sustained managed-DB/HPA proof |
+| Infrastructure | Portable PG/S3 runtime; Terraform validate and Kustomize pass; local OTLP API-to-DB traces | Owned .kz, provider, real Kubernetes/TLS, live dashboards/phone alerts, Redis queue, cloud restore/chaos drills |
+| Submission | Issue #1–#6 and draft PR #7; specs, evidence and presentation package | Review/merge before deadline, real infra and missing market proof |
 
-Recovered: reported 15-interview aggregate, four individual historical summaries, original five v0.3 JSON exports with deduplicated pilot analysis. Original transcripts for 11 respondents are not yet recovered; no fabricated entries.
-
-Current public app: Cloudflare Worker + D1 + R2 + Gemini. No .kz or server purchased (owner confirmed). Three-person team approval reported by owner.
-
-CI/contracts, managed agent graph, skills, load harness, infra configuration and presentation are being implemented and must be checked before marked complete. Configured tiers, cloud manifests and placeholder inputs are not deployed evidence.
+Earlier direct-main changes cannot be retroactively made issue-first. No paid services have been provisioned. Instructor approval for the three-person team was reported by the owner. No teammate commit authorship or individual contribution is invented.
