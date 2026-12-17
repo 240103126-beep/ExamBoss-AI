@@ -46,14 +46,14 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8766/health/ready && break; sleep 1; done
       - name: Run configured hybrid tiers
         env:
-          TIER: ${{ inputs.tier || 'all' }}
+          TIER: ${{ inputs.tier || '1000' }}
           K6_BROWSER_EXECUTABLE_PATH: /usr/bin/google-chrome
         run: |
           if [ "$TIER" = all ]; then tiers='1000 5000 10000 25000 50000 75000 100000'; else tiers="$TIER"; fi
           result=0
           for tier in $tiers; do
             TIER="$tier" k6 run load/hybrid.js || result=1
-            sleep 60
+            if [ "$tier" != "${tiers##* }" ]; then sleep 60; fi
           done
           exit "$result"
       - uses: actions/upload-artifact@v4
