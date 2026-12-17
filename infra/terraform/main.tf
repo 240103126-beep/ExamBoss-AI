@@ -205,7 +205,7 @@ resource "aws_elasticache_replication_group" "queue" {
 }
 resource "aws_iam_role" "github_deploy" {
   name_prefix        = "learnly-github-"
-  assume_role_policy = jsonencode({ Version = "2012-10-17", Statement = [{ Effect = "Allow", Principal = { Federated = var.github_oidc_provider_arn }, Action = "sts:AssumeRoleWithWebIdentity", Condition = { StringEquals = { "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com", "token.actions.githubusercontent.com:sub" = "repo:240103126-beep/ExamBoss-AI:environment:production" } } }] })
+  assume_role_policy = jsonencode({ Version = "2012-10-17", Statement = [{ Effect = "Allow", Principal = { Federated = var.github_oidc_provider_arn }, Action = "sts:AssumeRoleWithWebIdentity", Condition = { StringEquals = { "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com", "token.actions.githubusercontent.com:sub" = "repo:240103126-beep/Learnly:environment:production" } } }] })
 }
 resource "aws_iam_role_policy" "github_deploy" {
   role   = aws_iam_role.github_deploy.id

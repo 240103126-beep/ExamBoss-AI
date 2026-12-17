@@ -1,5 +1,5 @@
 # Hybrid load report
-Actual initial run: [Actions 50082836996](https://github.com/240103126-beep/ExamBoss-AI/actions/runs/50082836996). Single GitHub Ubuntu runner, isolated Node + SQLite runtime, k6 protocol and Chromium simultaneously. Gemini disabled; public production untouched. Raw tier summaries are in `evidence/initial-hybrid/`.
+Actual initial run: [Actions 50082836996](https://github.com/240103126-beep/Learnly/actions/runs/50082836996). Single GitHub Ubuntu runner, isolated Node + SQLite runtime, k6 protocol and Chromium simultaneously. Gemini disabled; public production untouched. Raw tier summaries are in `evidence/initial-hybrid/`.
 
 **These are modeled daily active users, not concurrent users or external customers.** Model: 600 session seconds and 60 API actions per DAU per day. Each tier ramps for 10 seconds and holds for 20 seconds; browser sample is small. This short local benchmark cannot establish cloud capacity, managed PostgreSQL performance or HPA behavior.
 

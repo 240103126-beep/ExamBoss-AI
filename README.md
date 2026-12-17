@@ -2,8 +2,8 @@
 Learnly turns a student's lecture into grounded practice questions, an adventure battle and targeted review. It includes flashcards, mistakes review, a tutor, a planner, focus sessions, friends, heroes and pets. Current AI-backed access retains the 18+ requirement accepted by the owner.
 
 Live application: https://studyquest-adil-161226.grandcouch16.chatgpt.site/
-Public repository: https://github.com/240103126-beep/ExamBoss-AI
-Course work under review: https://github.com/240103126-beep/ExamBoss-AI/pull/7
+Public repository: https://github.com/240103126-beep/Learnly
+Course work under review: https://github.com/240103126-beep/Learnly/pull/7
 No .kz production or dev domain has been purchased. The new portable infrastructure is not deployed; the existing public app remains on Cloudflare.
 
 ```mermaid
