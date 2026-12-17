@@ -1,0 +1,1 @@
+import {diagnose} from './diagnose.mjs';let body='';for await(const b of process.stdin){body+=b;if(Buffer.byteLength(body)>65536)throw Error('Alert too large')}console.log(JSON.stringify(await diagnose(JSON.parse(body),{key:process.env.GEMINI_API_KEY,model:process.env.GEMINI_MODEL}),null,2));
