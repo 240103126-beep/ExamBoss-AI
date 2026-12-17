@@ -1,0 +1,30 @@
+DOMAIN_PLACEHOLDER {
+  encode zstd gzip
+  request_body {
+    max_size 300KB
+  }
+  header {
+    Strict-Transport-Security "max-age=31536000"
+    X-Content-Type-Options nosniff
+    X-Frame-Options DENY
+    Referrer-Policy same-origin
+    -Server
+  }
+  reverse_proxy 127.0.0.1:30080
+  log {
+    output file /var/log/caddy/learnly.jsonl {
+      roll_size 10MB
+      roll_keep 3
+    }
+    format filter {
+      wrap json
+      fields {
+        request>headers delete
+        request>remote_ip delete
+        request>remote_port delete
+        request>client_ip delete
+        request>uri delete
+      }
+    }
+  }
+}
