@@ -15,4 +15,4 @@ Sign in → upload authorized text/PDF/DOCX → generate 5/10/15/20 questions �
 - All 12 pets share one limited helper ability per adventure. Bought auras are visible on mobile and desktop and respect reduced motion.
 
 ## Explicit gaps against the course
-No production voice grading, acquired .kz, Kubernetes, PostgreSQL/Redis, telemetry dashboards, merchant payments, 20-user traction or seven-tier load results are claimed. See REQUIREMENTS_STATUS.md for evidence and next actions.
+No production voice grading, acquired independent .kz, Redis queue, merchant payments, 20-user traction or successful seven-tier load capacity is claimed. HostLab Kubernetes/PostgreSQL, private telemetry dashboards and encrypted off-host backup have now been verified. See REQUIREMENTS_STATUS.md for evidence and next actions.

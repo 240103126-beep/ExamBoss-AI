@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-17T21:55:04.639Z",
+  "mode": "restore-drill",
+  "backupAt": "20261217T215440Z",
+  "encryptedBytes": 184365,
+  "encryptedSha256": "b4b488b8d0ff2726a0bb908d219ed49e8dfe1ba66751b2c0a710e845bd846882",
+  "authenticatedDecryption": true,
+  "dumpAndUploadsChecksums": true,
+  "offhost": "owner Mac; private encrypted file",
+  "disposablePostgresRestore": true,
+  "limits": "Key is separate from the VPS but stored alongside this local copy; no independent recovery server or automatic off-host schedule.",
+  "evidenceScope": "Actual encrypted download to owner Mac; authenticated decryption, two archive checksums and disposable PostgreSQL restore from that decrypted copy. Production database was not replaced."
+}
