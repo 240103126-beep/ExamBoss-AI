@@ -690,10 +690,24 @@
             "description": "Session or credentials required"
           },
           "409": {
-            "description": "Concurrent state conflict"
+            "description": "AI_GENERATION_PENDING: another generation for this account is in progress.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           },
           "429": {
-            "description": "Rate or quota limit"
+            "description": "AI_BURST_LIMIT (six attempts per minute) or AI_DAILY_LIMIT (fifteen saved lectures per UTC day); invalid generations do not consume the daily lecture allowance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           },
           "503": {
             "description": "Dependency unavailable"
@@ -2724,6 +2738,12 @@
         "properties": {
           "error": {
             "type": "string"
+          },
+          "retryAfterSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400,
+            "description": "Seconds to wait before retrying the same operation."
           }
         },
         "required": [

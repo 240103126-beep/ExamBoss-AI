@@ -1,5 +1,5 @@
 // Generated from openapi.yaml. Do not edit.
-export type Error = { "error": string };
+export type Error = { "error": string; "retryAfterSeconds"?: number };
 export type Credentials = { "identifier"?: string; "username"?: string; "password": string; "kind"?: "email" | "phone"; "name"?: string; "adult"?: boolean; "timezone"?: string };
 export type StartRequest = { "deck": string; "mode": "battle" | "cards" | "sprint" | "mistakes" | "matching"; "count"?: 5 | 10 | 15 | 20; "lang"?: "ru" | "en" | "kz" };
 export type AnswerRequest = { "run": string; "index": number; "answer"?: number; "known"?: boolean };
