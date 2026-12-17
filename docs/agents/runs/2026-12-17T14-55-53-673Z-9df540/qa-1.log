@@ -1,0 +1,42 @@
+
+> check
+> npm run build && npm test && npm run contract && npm run typecheck && npm run test:postgres && npm run security
+
+
+> build
+> bash scripts/build.sh
+
+
+> test
+> node scripts/test.mjs && node scripts/test-upgrade.mjs
+
+PASS: password registration/login, cookies, CSRF, cumulative HP, enemy progression, location unlocks, defeat-only coins, atomic retries, streak rewards, hero/pet/items, spaced repetition, mistakes, matching, timeout, online duels, duel payouts, account isolation.
+AI provider status gemini 429 429
+PASS: exact 5/20 counts, localized run continuity, translated option order, review ownership, lens/hourglass use, recovery rotation, password change, Gemini schema adapter, translation cache, provider errors and expanded catalog.
+PASS: resolved mistakes, selected 5/10/15/20 matching counts, round boundaries, private lecture notes, valid dates, overlapping events, free slots, schedule ownership, recoverable removal and image assets.
+PASS: persistent topic selection and ownership, planner edits/revisions/conflicts/restoration, custom day hours, focus pause/resume/reload/history/clock validation, no idle coin grants, last location, next journey and concurrent campaign safety.
+PASS: phone/email registration and normalization, duplicate contacts, legacy login, private personal fields, safe contact changes, phone recovery, photo type/size/CSRF checks, R2 upload persistence, owner/friend-only media, recoverable hero/photo selection and malformed JSON handling.
+PASS: one-time 1000 coin gift reaches only the fixed recipient; concurrent retries cannot duplicate it.
+PASS: equipped companion snapshot, once-per-battle help, wrong-only elimination, question/ownership guards and unavailable-mode/true-false handling.
+PASS: upgrading a populated version-6 database preserves existing credentials, nickname, wallet, heroes, XP and notes.
+
+> contract
+> node scripts/contracts/check.mjs && node scripts/contracts/generate.mjs --check && node scripts/test-contract-runtime.mjs
+
+PASS: OpenAPI route inventory, resolvable schemas and critical request validators
+Contract generated artifacts match
+PASS: real runtime responses satisfy critical OpenAPI schemas; active question contains no answer key
+
+> typecheck
+> tsc --noEmit --strict web/api-types.d.ts --skipLibCheck --lib ES2022,DOM
+
+
+> test:postgres
+> node scripts/test-postgres.mjs
+
+PASS PostgreSQL/PGlite: ordered migrations, registration/session, inventory JSON, owned hero arrays, companion help, answer replay, profile persistence and batch rollback. Not a managed cloud PostgreSQL load test.
+
+> security
+> node scripts/qa/secrets.mjs
+
+PASS: no tracked/staged env files or high-confidence credential patterns in working source and 374 historical objects. CI also runs Gitleaks; this scanner is not exhaustive.

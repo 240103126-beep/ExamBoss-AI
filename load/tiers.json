@@ -1,0 +1,1 @@
+{"definition":"Daily active users, not simultaneously open browsers. 600 seconds/day per user, 60 API actions/day per user. Little's Law U_concurrent=DAU*600/86400; RPS=DAU*60/86400.","sessionSeconds":600,"actionsPerDay":60,"tiers":[1000,5000,10000,25000,50000,75000,100000],"personas":{"reader":0.60,"learner":0.25,"search":0.10,"planner":0.05}}

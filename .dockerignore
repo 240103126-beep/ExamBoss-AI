@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+.dev.vars*
+node_modules
+.agent-runs
+work
+outputs
+docs
+presentation
+playwright-report
+test-results
+*.sqlite
+*.zip
+*.tar.gz

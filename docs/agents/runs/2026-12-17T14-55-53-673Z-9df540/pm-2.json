@@ -1,0 +1,11 @@
+{
+  "goal": "Generate documentation detailing current infrastructure and security readiness state for Learnly, specifically outlining account isolation, idempotency mechanisms for rewards, and the current non-deployment of .kz TLD and Kubernetes infrastructure.",
+  "acceptance": [
+    "Verify the file docs/agents/generated-readiness-note.md exists and contains the required sections on isolation, replay-safe rewards, and infrastructure status.",
+    "Run 'npm run lint:docs' to ensure the new markdown file complies with project documentation standards.",
+    "Run 'npm run test:audit' to ensure no security regressions were introduced by verifying existing documentation compliance."
+  ],
+  "files": [
+    "docs/agents/generated-readiness-note.md"
+  ]
+}

@@ -13,3 +13,6 @@ test-results/
 *.tar.gz
 *.zip
 !docs/product/evidence/*.json
+
+.semgrep-venv/
+load-results/

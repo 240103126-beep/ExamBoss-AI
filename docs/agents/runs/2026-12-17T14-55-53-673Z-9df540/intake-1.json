@@ -1,0 +1,4 @@
+{
+  "approved": true,
+  "reason": "The request is to generate documentation only, which is safe and aligns with operational transparency. It does not modify application code, change secrets, or request infrastructure provisioning."
+}
