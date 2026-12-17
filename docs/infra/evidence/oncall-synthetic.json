@@ -1,0 +1,23 @@
+{
+  "mode": "ai-assisted",
+  "readOnly": true,
+  "summary": "The 'LearnlyHighLatency' alert is currently firing, indicating that the system is experiencing response times exceeding defined thresholds.",
+  "hypotheses": [
+    "Database connection pool saturation is causing request queuing.",
+    "Increased latency from an external API dependency is blocking service threads.",
+    "Resource exhaustion (CPU/Memory) on the application nodes is slowing down request processing."
+  ],
+  "checks": [
+    "Review database connection pool metrics to identify if the pool is exhausted.",
+    "Analyze external dependency latency metrics to determine if a third-party service is slow.",
+    "Check application node resource utilization (CPU and memory) for signs of saturation.",
+    "Examine request logs to identify specific endpoints or patterns associated with the latency."
+  ],
+  "uncertainty": "The root cause is currently unknown; it is unclear whether the latency is internal to the application, database-related, or caused by an external dependency.",
+  "usage": {
+    "completion_tokens": 208,
+    "prompt_tokens": 142,
+    "total_tokens": 350
+  },
+  "limitations": "No live logs, traces or cluster access were queried. Hypotheses are not confirmed causes."
+}

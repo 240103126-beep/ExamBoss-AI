@@ -4,3 +4,5 @@
 `node scripts/test-oncall.mjs` checks redaction, safe input, model response parsing and 503 fallback. This is not a phone alert receipt, live diagnosis or chaos drill. The responder still needs authenticated webhook ingress, phone-channel configuration and real diagnostic data before course production proof. Avoid automatically sending arbitrary AI output as an executable instruction.
 
 `infra/observability/grafana-dashboard.json` is an importable RED/USE dashboard template. Container metrics require kubelet/cAdvisor and kube-state-metrics. It is not a screenshot of live telemetry. Verify collector metric names on the selected deployment before enabling alert thresholds.
+
+`evidence/oncall-synthetic.json` records one actual provider diagnostic for an invented latency alert. It contains no live incident evidence, and the result must not be presented as a production phone drill.
