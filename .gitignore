@@ -16,3 +16,7 @@ test-results/
 
 .semgrep-venv/
 load-results/
+
+**/.terraform/
+*.tfstate*
+*.tfplan

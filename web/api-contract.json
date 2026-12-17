@@ -1,5 +1,5 @@
 {
-  "sha256": "8c4dfc4eb7f5a860889de8d9fa1ac8250226d4999e782dda782cd3de568ea5d5",
+  "sha256": "a61bcdac52040f558bc49f72dab8877eefb999f4eaada3354fbd5c7c74226244",
   "paths": [
     "/api/answer",
     "/api/auth/change",
@@ -34,6 +34,7 @@
     "/api/profile",
     "/api/profile/avatar",
     "/api/profile/contacts",
+    "/api/resources",
     "/api/review",
     "/api/run-language",
     "/api/start",

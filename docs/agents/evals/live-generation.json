@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-17T15:08:44.566Z",
+  "model": "gemini-3.1-flash-lite",
+  "status": 200,
+  "error": null,
+  "latency_ms": 6031,
+  "count": 5,
+  "citationsValid": true,
+  "usage": {
+    "completion_tokens": 411,
+    "prompt_tokens": 207,
+    "total_tokens": 732
+  },
+  "questions": [
+    {
+      "prompt": "What happens to data stored in RAM when power is switched off?",
+      "correct": "It is lost",
+      "explanation": "RAM is volatile memory, meaning it requires electricity to maintain the stored information. When the power is removed, the data is erased.",
+      "source": "RAM loses its contents when power is switched off."
+    },
+    {
+      "prompt": "True or False: An SSD loses all saved files immediately when the computer is powered down.",
+      "correct": "False",
+      "explanation": "Unlike RAM, an SSD (Solid State Drive) is a form of non-volatile storage designed to retain data even when there is no power supply.",
+      "source": "An SSD provides long-term storage and retains files without power."
+    },
+    {
+      "prompt": "A standard byte consists of exactly ___ bits.",
+      "correct": "8",
+      "explanation": "In computing, a byte is the standard unit of digital information and is defined as comprising eight bits.",
+      "source": "A byte contains eight bits."
+    },
+    {
+      "prompt": "What is the primary function of a processor in a computer system?",
+      "correct": "Executing program instructions",
+      "explanation": "The processor acts as the engine of the computer, responsible for carrying out the commands and instructions defined by running programs.",
+      "source": "A processor executes program instructions."
+    },
+    {
+      "prompt": "Which of the following is responsible for managing memory, processes, and devices within a computer?",
+      "correct": "Operating system",
+      "explanation": "An operating system acts as the intermediary between hardware and software, overseeing critical system resources like memory and connected devices.",
+      "source": "An operating system manages memory, processes and devices."
+    }
+  ],
+  "billingUSD": null,
+  "scope": "one synthetic-lecture smoke; not a broad held-out model accuracy benchmark"
+}
