@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-17T15:26:01.740Z",
+  "at": "2026-12-17T18:22:38.557Z",
   "scope": "isolated PGlite PostgreSQL engine; synthetic fixtures only, not managed RDS or production D1",
-  "snapshotAt": "2026-12-17T15:26:01.053Z",
-  "sha256": "77f6a653615e5a32343b30c2164b9997604e3cab6bac835fad8b6dab196ccc6e",
-  "backupBytes": 4588895,
+  "snapshotAt": "2026-12-17T18:22:37.040Z",
+  "sha256": "7c8b273e6a4441e77de2e1213db1cf7395690dcf9e825336fca4a87ce7c05353",
+  "backupBytes": 4644157,
   "tableCount": 25,
   "rowCounts": {
     "account_contacts": 2,
@@ -32,7 +32,7 @@
     "subscriptions": 0,
     "timetable": 0
   },
-  "restoreAndChecksMs": 180,
+  "restoreAndChecksMs": 849,
   "walletPreserved": true,
   "accountRowsDistinct": true,
   "restoredPasswordLogin": true,
