@@ -77,3 +77,15 @@ assert.equal((await call('profile/avatar',{kind:'hero',hero:'mage',revision:1},'
 await call('auth/logout',{},'phone');assert.equal((await call('auth/recover',{identifier:'+77010000001',code:phoneAccount.recoveryCode,newPassword:'RecoveredPhonePassword-123'},'phone')).httpStatus,200);assert.equal((await call('auth/login',{identifier:'+77010000001',password:'TestPassword-Phone-123'},'phone')).error,'LOGIN_FAILED');assert.equal((await call('auth/login',{identifier:'+77010000001',password:'RecoveredPhonePassword-123'},'phone')).httpStatus,200);assert.equal((await call('state',null,'phone')).profile.name,'Профиль тест');
 const malformed=await worker.fetch(new Request('https://test.local/api/auth/login',{method:'POST',headers:{Origin:'https://test.local','Content-Type':'application/json'},body:'null'}),env);assert.equal(malformed.status,400);
 console.log('PASS: phone/email registration and normalization, duplicate contacts, legacy login, private personal fields, safe contact changes, phone recovery, photo type/size/CSRF checks, R2 upload persistence, owner/friend-only media, recoverable hero/photo selection and malformed JSON handling.');
+
+// A fixed recipient receives exactly one gift, even under retried state requests.
+const giftOwner=db.prepare('SELECT profile_id FROM accounts WHERE username=?').get('alice').profile_id;
+const otherBefore=db.prepare('SELECT coins FROM profiles WHERE id=(SELECT profile_id FROM accounts WHERE username=?)').get('bobby').coins;
+db.prepare('UPDATE profiles SET code=? WHERE id=?').run('EF2BE856',giftOwner);
+const giftBefore=db.prepare('SELECT coins FROM profiles WHERE id=?').get(giftOwner).coins;
+await Promise.all([call('state'),call('state'),call('state')]);
+assert.equal(db.prepare('SELECT coins FROM profiles WHERE id=?').get(giftOwner).coins,giftBefore+1000);
+await call('state',undefined,'b');
+assert.equal(db.prepare('SELECT coins FROM profiles WHERE id=(SELECT profile_id FROM accounts WHERE username=?)').get('bobby').coins,otherBefore);
+assert.equal(db.prepare('SELECT COUNT(*) AS n FROM coin_grants').get().n,1);
+console.log('PASS: one-time 1000 coin gift reaches only the fixed recipient; concurrent retries cannot duplicate it.');

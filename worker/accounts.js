@@ -53,3 +53,14 @@ const bytes=await limitedBody(request,262144),dimensions=jpegDimensions(bytes);i
 const key='avatars/'+(await digest(id)).slice(0,32)+'/'+crypto.randomUUID()+'.jpg';await env.BUCKET.put(key,bytes,{httpMetadata:{contentType:'image/jpeg'}});const result=await env.DB.batch([env.DB.prepare("UPDATE profiles SET avatar_kind='photo',avatar_key=?,avatar_revision=avatar_revision+1 WHERE id=? AND avatar_revision=?").bind(key,id,revision),env.DB.prepare('INSERT INTO avatar_uploads(id,owner,object_key,created) SELECT ?,?,?,? WHERE changes()=1').bind(crypto.randomUUID(),id,key,now())]);if(!result[0].meta.changes){await env.BUCKET.delete(key);err('AVATAR_CHANGED',409)}return json({ok:true,version:revision+1})
 }
 async function serveAvatar(request,env,path){if(!env.DB||!env.BUCKET)err('PHOTO_NOT_FOUND',404);const id=await sessionUser(request,env);if(!id)err('SIGN_IN_REQUIRED',401);const match=path.match(/^\/media\/avatars\/([A-Z0-9]{8,12})\/(\d+)\.jpg$/);if(!match)err('PHOTO_NOT_FOUND',404);const p=await env.DB.prepare('SELECT id,avatar_key,avatar_kind,avatar_revision FROM profiles WHERE code=?').bind(match[1]).first();if(!p||p.avatar_kind!=='photo'||!p.avatar_key||p.avatar_revision!==Number(match[2]))err('PHOTO_NOT_FOUND',404);if(p.id!==id&&!await env.DB.prepare('SELECT 1 AS ok FROM friends WHERE owner=? AND peer=?').bind(id,p.id).first())err('PHOTO_NOT_FOUND',404);const object=await env.BUCKET.get(p.avatar_key);if(!object)err('PHOTO_NOT_FOUND',404);return new Response(object.body,{headers:{'Content-Type':'image/jpeg','Cache-Control':'private,no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'}})}
+
+// Owner-requested, one-time gift. Recipient is fixed server-side, never taken from input.
+async function applyOwnerCoinGift(env,id,p){
+ if(p.code!=='EF2BE856')return;
+ const grant='owner-request-2026-12-17-1000';
+ await env.DB.batch([
+  env.DB.prepare('INSERT OR IGNORE INTO coin_grants(id,owner,amount,created) SELECT ?,id,1000,? FROM profiles WHERE id=? AND code=?').bind(grant,now(),id,'EF2BE856'),
+  env.DB.prepare('UPDATE profiles SET coins=coins+1000 WHERE id=? AND code=? AND changes()=1').bind(id,'EF2BE856')
+ ]);
+ p.coins=(await env.DB.prepare('SELECT coins FROM profiles WHERE id=?').bind(id).first()).coins;
+}

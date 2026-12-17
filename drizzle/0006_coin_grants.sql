@@ -1,0 +1,1 @@
+CREATE TABLE coin_grants (id TEXT PRIMARY KEY, owner TEXT NOT NULL, amount INTEGER NOT NULL, created TEXT NOT NULL);

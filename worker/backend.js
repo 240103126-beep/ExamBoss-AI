@@ -17,6 +17,7 @@ if(request.method!=='GET'){if(request.headers.get('Origin')!==new URL(request.ur
 const p=await profile(env,id,request);const data=request.method==='GET'?{}:await readJSON(request);
 const extra=await profileApi(request,env,path,id,p,data)||await plannerApi(request,env,path,id,p,data)||await growthApi(request,env,path,id,p,data)||await studioApi(request,env,path,id,p,data)||await learnlyApi(request,env,path,id,p,data)||await duelsApi(request,env,path,id,data);if(extra)return extra;
 if(path==='/api/state'){
+await applyOwnerCoinGift(env,id,p);
 const timezone=new URL(request.url).searchParams.get('timezone');if(p.timezone==='UTC'&&timezone){try{new Intl.DateTimeFormat('en',{timeZone:timezone}).format(new Date());await env.DB.prepare('UPDATE profiles SET timezone=? WHERE id=?').bind(timezone,id).run();p.timezone=timezone}catch{}}
 const decks=await env.DB.prepare('SELECT id,title,created,questions,lang FROM decks WHERE owner=? ORDER BY created DESC').bind(id).all();const runs=await env.DB.prepare('SELECT id,mode,correct,questions,answers,combat,complete,created FROM runs WHERE owner=? ORDER BY created DESC LIMIT 500').bind(id).all();const friends=await env.DB.prepare('SELECT p.name,p.code,p.xp,p.hero,p.last_seen,p.pet,p.avatar_kind,p.avatar_hero,p.avatar_key,p.avatar_revision FROM friends f JOIN profiles p ON p.id=f.peer WHERE f.owner=?').bind(id).all();
 await env.DB.prepare('UPDATE profiles SET last_seen=? WHERE id=?').bind(now(),id).run();
