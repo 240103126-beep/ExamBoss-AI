@@ -1,0 +1,17 @@
+{
+  "received": "2026-12-17",
+  "scope": "historical written team records; owner confirmed earlier versions",
+  "interviewCount": 15,
+  "sources": [
+    {
+      "sourceType": "team interview notes",
+      "originalSHA256": "b6881dae0b07fc3488fa9ef69cdeaca3ba17b3d07e8a3e31137a1c8f6c0e3158",
+      "publicContent": "aggregate summary only; full records retained locally"
+    },
+    {
+      "sourceType": "team historical pilot report",
+      "originalSHA256": "3acba1881c71cac68c7bd8165bb800398941a277ee05c845376777fecf4cb2b9",
+      "publicContent": "aggregate findings only; full report retained locally"
+    }
+  ]
+}

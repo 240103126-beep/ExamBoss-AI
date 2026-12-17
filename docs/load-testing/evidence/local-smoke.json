@@ -1,0 +1,16 @@
+{
+  "kind": "bounded local protocol smoke, not a 1K-100K benchmark",
+  "users": 8,
+  "requests": 80,
+  "durationSeconds": 0.13,
+  "rps": 613.67,
+  "p50ms": 4.5,
+  "p95ms": 58.61,
+  "p99ms": 85.33,
+  "errors": 0,
+  "errorRate": 0,
+  "frontendVitals": "not measured",
+  "database": "local SQLite",
+  "externalAI": "disabled",
+  "at": "2026-12-17T14:57:14.370Z"
+}

@@ -4,10 +4,36 @@
   "type": "module",
   "scripts": {
     "build": "bash scripts/build.sh",
-    "validate": "node scripts/validate-artifact.mjs"
+    "validate": "node scripts/validate-artifact.mjs",
+    "test": "node scripts/test.mjs && node scripts/test-upgrade.mjs",
+    "test:postgres": "node scripts/test-postgres.mjs",
+    "contract": "node scripts/contracts/check.mjs && node scripts/contracts/generate.mjs --check && node scripts/test-contract-runtime.mjs",
+    "typecheck": "tsc --noEmit --strict web/api-types.d.ts --skipLibCheck --lib ES2022,DOM",
+    "test:e2e": "playwright test",
+    "security": "node scripts/qa/secrets.mjs",
+    "check": "npm run build && npm test && npm run contract && npm run typecheck && npm run test:postgres && npm run security && npm run test:evals && npm run test:resources && node scripts/qa/evidence.mjs && node scripts/test-oncall.mjs && npm run test:restore",
+    "start": "node runtime/server.mjs",
+    "test:evals": "node scripts/test-grounding.mjs",
+    "test:resources": "node scripts/test-resources.mjs",
+    "test:restore": "node scripts/test-restore.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1192.0",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.85.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.303.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.303.0",
+    "@opentelemetry/sdk-metrics": "^3.2.0",
+    "@opentelemetry/sdk-node": "^0.303.0",
+    "mammoth": "1.13.1",
     "pdfjs-dist": "6.5.438",
-    "mammoth": "1.13.1"
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@playwright/test": "^1.66.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "typescript": "^7.0.2"
   }
 }

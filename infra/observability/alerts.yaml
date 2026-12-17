@@ -1,0 +1,18 @@
+groups:
+  - name: learnly-slo
+    rules:
+      - alert: LearnlyUnavailable
+        expr: up{job="learnly"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations: {summary: Learnly target is unavailable; inspect deployment and DB readiness}
+      - alert: LearnlyHighErrorRate
+        expr: sum(rate(learnly_http_requests_total{status=~"5.."}[2m])) / clamp_min(sum(rate(learnly_http_requests_total[2m])), 0.001) > 0.02
+        for: 30s
+        labels: {severity: critical}
+        annotations: {summary: Learnly 5xx ratio exceeds 2 percent}
+      - alert: LearnlyHighLatency
+        expr: histogram_quantile(0.95, sum(rate(learnly_http_duration_ms_bucket[2m])) by (le)) > 1500
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: Learnly API p95 exceeds 1500 ms}

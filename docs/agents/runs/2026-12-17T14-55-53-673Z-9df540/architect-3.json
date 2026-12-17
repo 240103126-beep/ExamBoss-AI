@@ -1,0 +1,14 @@
+{
+  "approved": true,
+  "risks": [
+    "Documentation may become stale if infrastructure changes occur without updating the file.",
+    "The file naming convention 'generated-readiness-note.md' might conflict with future automation if not strictly managed."
+  ],
+  "constraints": [
+    "Create only docs/agents/generated-readiness-note.md.",
+    "Do not modify existing application code.",
+    "Do not claim completed cloud work (Kubernetes or .kz deployment).",
+    "Must include three acceptance checks using npm commands provided.",
+    "Must be valid markdown."
+  ]
+}

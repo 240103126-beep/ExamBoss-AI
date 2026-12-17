@@ -1,0 +1,11 @@
+rules:
+  - id: no-eval
+    languages: [javascript]
+    message: Dynamic eval is prohibited in Learnly application/runtime code.
+    severity: ERROR
+    pattern: eval(...)
+  - id: no-unsafe-child-shell
+    languages: [javascript]
+    message: Use argument arrays with shell disabled for agent commands.
+    severity: ERROR
+    pattern: exec($CMD, ...)

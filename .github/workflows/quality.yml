@@ -1,0 +1,60 @@
+name: Learnly quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '25'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-evidence
+          path: |
+            test-results/
+            playwright-report/
+  issue-traceability:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const body=context.payload.pull_request.body || '';
+            const ids=[...body.matchAll(/(?:Closes|Fixes|Refs)\s+#(\d+)/gi)].map(m=>Number(m[1]));
+            if(!ids.length)core.setFailed('PR must link a labeled Issue.');
+            for(const issue_number of ids){const {data:i}=await github.rest.issues.get({...context.repo,issue_number});if(!i.labels.length)core.setFailed('Issue #'+issue_number+' has no labels.');}
+  sast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks history scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Semgrep security scan
+        run: |
+          python -m venv .semgrep-venv
+          .semgrep-venv/bin/pip install semgrep==1.145.0 pydantic==2.11.7
+          .semgrep-venv/bin/semgrep scan --config .semgrep.yml --error --exclude .agents/upstream --exclude worker/index.js --exclude dist

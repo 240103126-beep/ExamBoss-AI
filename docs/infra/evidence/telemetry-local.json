@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-17T15:16:15.603Z",
+  "collector": "local OTLP HTTP receiver, not a deployed Grafana/Tempo stack",
+  "tracePackets": 1,
+  "metricPackets": 1,
+  "spanCount": 7,
+  "dbSpanCount": 6,
+  "incomingTracePropagated": true,
+  "logsCorrelated": true,
+  "piiOmitted": true
+}

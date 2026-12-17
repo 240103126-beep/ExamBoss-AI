@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: learnly
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels: {app: learnly}
+  strategy:
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels: {app: learnly}
+    spec:
+      serviceAccountName: learnly
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, fsGroup: 1000}
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: app
+          image: ghcr.io/240103126-beep/examboss-ai:REPLACE_WITH_VERIFIED_COMMIT
+          ports: [{name: http, containerPort: 8080}]
+          envFrom: [{secretRef: {name: learnly-runtime}}]
+          env:
+            - {name: PORT, value: '8080'}
+            - {name: HOST, value: '0.0.0.0'}
+            - {name: NODE_ENV, value: production}
+            - {name: OTEL_SERVICE_NAME, value: learnly}
+            - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: 'http://otel-collector.observability:4318'}
+            - {name: PG_POOL_SIZE, value: '10'}
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {cpu: '1', memory: 768Mi}
+          startupProbe: {httpGet: {path: /health/ready, port: http}, periodSeconds: 5, failureThreshold: 24}
+          readinessProbe: {httpGet: {path: /health/ready, port: http}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /health/live, port: http}, periodSeconds: 10}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {sizeLimit: 64Mi}}]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: learnly
+automountServiceAccountToken: false

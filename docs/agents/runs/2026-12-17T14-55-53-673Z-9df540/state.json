@@ -1,0 +1,103 @@
+{
+  "id": "2026-12-17T14-55-53-673Z-9df540",
+  "issue": 3,
+  "repo": "240103126-beep/ExamBoss-AI",
+  "status": "awaiting_human",
+  "stage": "production-approval",
+  "started": "2026-12-17T14:55:53.674Z",
+  "maxCalls": 8,
+  "maxAttempts": 3,
+  "maxSeconds": 900,
+  "maxTokens": 100000,
+  "usedTokens": 2228,
+  "reservedTokens": 20947,
+  "calls": 4,
+  "transitions": [
+    {
+      "stage": "intake",
+      "status": "running",
+      "at": "2026-12-17T14:55:54.511Z",
+      "detail": "labeled GitHub Issue verified"
+    },
+    {
+      "stage": "Intake",
+      "status": "model_completed",
+      "duration_ms": 4388,
+      "tokens": 285,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "pm",
+      "status": "running",
+      "at": "2026-12-17T14:55:59.206Z",
+      "detail": "drafting acceptance criteria"
+    },
+    {
+      "stage": "PM",
+      "status": "model_completed",
+      "duration_ms": 1207,
+      "tokens": 414,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "architect",
+      "status": "running",
+      "at": "2026-12-17T14:56:00.413Z",
+      "detail": "reviewing plan and risks"
+    },
+    {
+      "stage": "Architect",
+      "status": "model_completed",
+      "duration_ms": 1206,
+      "tokens": 530,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "dev",
+      "status": "running",
+      "at": "2026-12-17T14:56:01.620Z",
+      "detail": {
+        "attempt": 1
+      }
+    },
+    {
+      "stage": "Dev",
+      "status": "model_completed",
+      "duration_ms": 3521,
+      "tokens": 999,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "qa",
+      "status": "running",
+      "at": "2026-12-17T14:56:05.142Z",
+      "detail": {
+        "attempt": 1
+      }
+    },
+    {
+      "stage": "dev-evidence",
+      "status": "running",
+      "at": "2026-12-17T14:56:15.370Z",
+      "detail": "checks passed; production not authorized by graph"
+    },
+    {
+      "stage": "production-approval",
+      "status": "awaiting_human",
+      "at": "2026-12-17T14:56:15.432Z",
+      "detail": {
+        "commit": "6aa44f65364d2922e8cca946414beaeeeb773d54",
+        "pr": null,
+        "devDeployment": "not configured: no dev.kz target supplied"
+      }
+    }
+  ],
+  "cost": {
+    "usd": null,
+    "reason": "No billing receipt. Provider usage tokens are recorded; no invented dollar costs."
+  },
+  "branch": "issue/3-agent-2026-12-17T14-55-53-673Z-9df540",
+  "checkout": "<isolated checkout>",
+  "commit": "6aa44f65364d2922e8cca946414beaeeeb773d54",
+  "stateFile": "<run>/state.json"
+}

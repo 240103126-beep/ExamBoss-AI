@@ -1,0 +1,22 @@
+name: Learnly container proof
+on:
+  pull_request:
+    paths: ['Dockerfile', 'runtime/**', 'package*.json', 'worker/**', '.github/workflows/container.yml']
+permissions:
+  contents: read
+jobs:
+  build-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build hardened image
+        run: docker build -t learnly:${{ github.sha }} .
+      - name: Scan critical container vulnerabilities
+        uses: aquasecurity/trivy-action@475ab18123c21804f6ef7a5d0f5c80d7f136cc78
+        with:
+          image-ref: learnly:${{ github.sha }}
+          format: table
+          exit-code: '1'
+          severity: CRITICAL
+          ignore-unfixed: true
