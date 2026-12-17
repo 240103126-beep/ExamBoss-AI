@@ -13,8 +13,8 @@ Actual initial run: [Actions 50082836996](https://github.com/240103126-beep/Exam
 | 75,000 | 839 | 1.26 | 33.61% | 516 | 0.021 |
 | 100,000 | 981 | 1.52 | 43.32% | 544 | 0.032 |
 
-Initial suite failed its global thresholds. A low p95 at high tiers is misleading because rejected requests are cheap. Invalid search routes generated failures, browser login omitted the required adult checkbox, and traffic from one IP crossed the 600/minute application limit at higher tiers. Reported browser Web Vitals describe initial page interaction, not successful completion of every learning flow.
+Initial suite failed its global thresholds. A low p95 at high tiers is misleading because rejected requests are cheap. Invalid search routes generated failures, browser login did not reach the application navigation, and traffic from one IP crossed the 600/minute application limit at higher tiers. Reported browser Web Vitals describe initial page interaction, not successful completion of every learning flow.
 
-Fixes: use actual study-context/lecture routes; confirm age during login; limit browser runs to three complete flows. Rate limiting remains enabled: a distributed-user benchmark requires representative source IPs or a separately reviewed isolated benchmark configuration. Do not globally disable production protection to obtain a green chart.
+Fixes: use actual study-context/lecture routes; capture browser failure screenshots and bound the browser iterations; limit browser runs to three complete flows. Rate limiting remains enabled: a distributed-user benchmark requires representative source IPs or a separately reviewed isolated benchmark configuration. Do not globally disable production protection to obtain a green chart.
 
 Not measured: DB CPU/connection saturation, memory/CPU USE, network egress, HPA replicas, cloud billing, sustained 100K concurrent sessions. Separate local smoke: 80 requests, zero errors, p95 58.61 ms; not a scale proof. Corrected CI run must be assessed separately before promotion.
