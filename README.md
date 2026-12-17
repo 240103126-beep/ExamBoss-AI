@@ -136,3 +136,13 @@ Validation includes SQLite-backed API integration checks, ownership/revision/ove
 - Migration 0005 only adds schema and preserves existing accounts, wallets, heroes, lectures and notes. Profile/contact/avatar revisions protect concurrent updates.
 - Local QA R2 files use STUDYQUEST_BUCKET; production requires the BUCKET binding in .openai/hosting.json. Never publish local QA database files or uploads.
 - Run `node scripts/test-upgrade.mjs` in addition to the integration suite to check migration of legacy accounts. Browser QA covers saved profile fields after reload, presets, photo crop/upload and mobile layout.
+
+## Entry, library and progress clarity
+
+- Signed-out users see a dedicated illustrated forest entry screen with language selection and no app navigation. Motion respects reduced-motion preferences; login, registration, recovery and password visibility keep their existing handlers.
+- My lectures has owned-material counts, instant title search, clear empty/no-match states and a separate demo section. The session launcher still chooses the selected lecture and valid question count.
+- Removed the global topic bar from library, progress, friends and study tips. It remains where it selects actual learning material.
+- Progress explains XP, displays the next 100-XP level threshold and summarizes all learning. XP is never spent; coins pay for purchases.
+- Owner explicitly retained the 18+ requirement and Gemini integration after reviewing the provider's age terms. Payments remain disabled; no merchant account is configured.
+
+Browser validation: registration method/language switching with nickname preservation, existing password login, library filtering/empty results, selected lecture in the session launcher, XP explanation and level meter, responsive entry layout. Existing integration and migration-upgrade tests pass.
