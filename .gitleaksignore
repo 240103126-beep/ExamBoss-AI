@@ -1,3 +1,6 @@
 # Reviewed false positive: synthetic QA password only, used against an isolated in-memory test DB.
 # No provider credential or user secret. Keep this exact historical fingerprint; do not suppress a directory/rule.
 800be0adffed821b8d84e70640a0109e30307084:scripts/test-grounding.mjs:generic-api-key:2
+
+# Reviewed synthetic password for isolated SQLite/PGlite regression accounts; no real credential.
+36617383a6abbc4ad93d4a3009d60243311db853:scripts/test-generation.mjs:generic-api-key:10

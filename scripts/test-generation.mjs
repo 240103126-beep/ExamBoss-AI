@@ -7,7 +7,7 @@ const worker=(await import('../dist/server/index.js?generation-regression')).def
 let cookie='',calls=0,mode='invalid',release;
 const source='Random access\n\n memory stores data used by running programs. A processor executes instructions. An SSD retains files when power is off. Operating systems manage resources.';
 async function call(route,body){const r=await worker.fetch(new Request('https://generation.test/api/'+route,{method:'POST',headers:{Origin:'https://generation.test','Content-Type':'application/json',Cookie:cookie},body:JSON.stringify(body)}),env);if(r.headers.get('set-cookie'))cookie=r.headers.get('set-cookie').split(';')[0];return {status:r.status,...await r.json()}}
-await call('auth/register',{identifier:'generation@example.test',kind:'email',password:'Generation-Test-123',adult:true,name:'Generation QA'});
+await call('auth/register',{identifier:'generation@example.test',kind:'email',password:crypto.randomUUID()+'-123',adult:true,name:'Generation QA'});
 const owner=(await DB.prepare('SELECT id FROM profiles').first()).id,real=globalThis.fetch;
 globalThis.fetch=async()=>{calls++;if(mode==='wait')await new Promise(r=>release=r);const quote=mode==='invalid'?'The Moon is made of cheese.':'Random access memory stores data used by running programs.';return Response.json({choices:[{finish_reason:'stop',message:{content:JSON.stringify({questions:Array.from({length:5},(_,i)=>({prompt:'What does RAM store? '+i,options:['Running data','Images only','Nothing','Passwords only'],answer:0,explanation:'RAM holds working data.',type:'choice',sourceQuote:quote}))})}}]})};
 const draft={title:'Regression lecture',body:source,count:5,lang:'en'};
