@@ -146,3 +146,10 @@ Validation includes SQLite-backed API integration checks, ownership/revision/ove
 - Owner explicitly retained the 18+ requirement and Gemini integration after reviewing the provider's age terms. Payments remain disabled; no merchant account is configured.
 
 Browser validation: registration method/language switching with nickname preservation, existing password login, library filtering/empty results, selected lecture in the session launcher, XP explanation and level meter, responsive entry layout. Existing integration and migration-upgrade tests pass.
+
+## Auras and companion help
+
+- Sakura, leaves and rain now use a pointer-transparent full-page layer, including mobile layouts where the sidebar profile is hidden. Owned aura selection applies immediately; the effects switch controls the layer. Reduced-motion mode keeps a static effect and shows an explanation in the shop. Animated aura cards offer previews.
+- All pets have the same learning assistance: equip before starting an adventure, then use Companion help once per battle to eliminate one wrong answer. The remaining options must still include a wrong answer; true/false and already narrowed questions cannot consume help. No consumables or coins are spent. No help in sprints, flashcards or duels.
+- The server snapshots the equipped pet per run and checks run ownership, current question index, inventory ownership and an atomic combat revision. Switching pets cannot reset the allowance. Shop descriptions explain the ability.
+- Validation: integration checks for recipient/run ownership, once-only help, correct-answer preservation, invalid modes and two-option questions; browser checks for actual elimination/disabled repeat, Sakura/leaves animation transforms, effects switch and 390px full-width mobile aura.

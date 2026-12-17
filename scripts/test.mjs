@@ -89,3 +89,16 @@ await call('state',undefined,'b');
 assert.equal(db.prepare('SELECT coins FROM profiles WHERE id=(SELECT profile_id FROM accounts WHERE username=?)').get('bobby').coins,otherBefore);
 assert.equal(db.prepare('SELECT COUNT(*) AS n FROM coin_grants').get().n,1);
 console.log('PASS: one-time 1000 coin gift reaches only the fixed recipient; concurrent retries cannot duplicate it.');
+// Companions help once per adventure, never in timed or competitive modes.
+db.prepare('UPDATE profiles SET pet=?,inventory=json_set(inventory,?,1) WHERE id=?').run('fox','$.fox',giftOwner);
+const petRun=await call('start',{deck:'demo',mode:'battle',count:5,lang:'en'});
+assert.equal(petRun.combat.petCompanion,'fox');
+assert.equal((await call('pet-help',{run:petRun.id,index:1})).error,'PET_QUESTION_CHANGED');
+assert.equal((await call('pet-help',{run:petRun.id,index:0},'b')).error,'INVALID_RUN');
+const petHint=await call('pet-help',{run:petRun.id,index:0});assert.equal(petHint.httpStatus,200);assert.equal(petHint.combat.hidden.length,1);assert.equal(petHint.combat.petHelpUsed,true);
+const privateQuestions=JSON.parse(db.prepare('SELECT questions FROM runs WHERE id=?').get(petRun.id).questions);assert.notEqual(petHint.combat.hidden[0],privateQuestions[0].answer);
+assert.equal((await call('pet-help',{run:petRun.id,index:0})).error,'PET_HELP_USED');
+const limited=await call('start',{deck:'demo',mode:'battle',count:5});const limitedRow=db.prepare('SELECT questions FROM runs WHERE id=?').get(limited.id);let limitedQs=JSON.parse(limitedRow.questions);limitedQs[0]={...limitedQs[0],options:['True','False'],answer:0};db.prepare('UPDATE runs SET questions=? WHERE id=?').run(JSON.stringify(limitedQs),limited.id);assert.equal((await call('pet-help',{run:limited.id,index:0})).error,'PET_HINT_UNAVAILABLE');assert.ok(!JSON.parse(db.prepare('SELECT combat FROM runs WHERE id=?').get(limited.id).combat).petHelpUsed);
+const petSprint=await call('start',{deck:'demo',mode:'sprint',count:5});assert.equal((await call('pet-help',{run:petSprint.id,index:0})).error,'INVALID_RUN');
+db.prepare('UPDATE profiles SET pet=? WHERE id=?').run('',giftOwner);const noPet=await call('start',{deck:'demo',mode:'battle',count:5});assert.equal((await call('pet-help',{run:noPet.id,index:0})).error,'PET_REQUIRED');
+console.log('PASS: equipped companion snapshot, once-per-battle help, wrong-only elimination, question/ownership guards and unavailable-mode/true-false handling.');
