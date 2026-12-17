@@ -1,0 +1,3 @@
+# Anti-wrapper experiment — reproducible product argument
+A single chat prompt can generate practice questions and explanations. It does not itself create Learnly's private account/deck ownership, server-graded replay-safe coin ledger, due-card queue, recoverable planner, synchronized duel invitation/state machine or a session history that survives devices. Those are the persistent workflow value, and their invariants are tested by scripts/test.mjs.
+This is an engineering comparison, not a recorded timed user experiment. A 30-second side-by-side user trial and measured outcome remain to be collected. Do not count this as three validation methods.

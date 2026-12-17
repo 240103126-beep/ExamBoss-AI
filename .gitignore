@@ -5,3 +5,11 @@ site.tar.gz
 .dev.vars*
 node_modules/
 *.sqlite
+
+work/
+.agent-runs/
+playwright-report/
+test-results/
+*.tar.gz
+*.zip
+!docs/product/evidence/*.json

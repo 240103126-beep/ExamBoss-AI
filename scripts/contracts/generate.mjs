@@ -1,0 +1,6 @@
+import fs from 'node:fs';import crypto from 'node:crypto';
+const spec=JSON.parse(fs.readFileSync('openapi.yaml','utf8'));const typ=s=>s.$ref?s.$ref.split('/').at(-1):s.enum?s.enum.map(x=>JSON.stringify(x)).join(' | '):Array.isArray(s.type)?s.type.map(x=>typ({...s,type:x})).join(' | '):s.type==='object'?'{ '+Object.entries(s.properties||{}).map(([k,v])=>JSON.stringify(k)+(s.required?.includes(k)?'':'?')+': '+typ(v)).join('; ')+' }':s.type==='array'?'Array<'+typ(s.items)+'>':s.type==='integer'||s.type==='number'?'number':s.type==='boolean'?'boolean':s.type==='null'?'null':s.type==='string'?'string':'unknown';
+const text='// Generated from openapi.yaml. Do not edit.\n'+Object.entries(spec.components.schemas).map(([k,v])=>'export type '+k+' = '+typ(v)+';').join('\n')+'\nexport type ApiPath = '+Object.keys(spec.paths).map(x=>JSON.stringify(x)).join(' | ')+';\n';
+const outputs={'web/api-types.d.ts':text,'web/api-contract.json':JSON.stringify({sha256:crypto.createHash('sha256').update(JSON.stringify(spec)).digest('hex'),paths:Object.keys(spec.paths)},null,2)+'\n'};
+for(const[p,t]of Object.entries(outputs)){if(process.argv.includes('--check')){if(fs.readFileSync(p,'utf8')!==t)throw Error('Contract generated artifact drift: '+p)}else fs.writeFileSync(p,t)}
+console.log('Contract generated artifacts '+(process.argv.includes('--check')?'match':'written'));

@@ -1,0 +1,317 @@
+{
+  "source": "Desktop v0.3 originals",
+  "exports": [
+    {
+      "id": "v03-export-1",
+      "sha256": "ee81c1d47bd06b99c1ab6ab8f2ffad2e9c468631a56ebd77a407fb5134a7b5de",
+      "version": "0.3-offline-pilot",
+      "answers": 6,
+      "coins": 0,
+      "xp": 40
+    },
+    {
+      "id": "v03-export-2",
+      "sha256": "fcc2f8ea433d1d1a441cd06b2283c087673f93202c66d91ecc7a0ba2c8f85e7a",
+      "version": "0.3-offline-pilot",
+      "answers": 9,
+      "coins": 0,
+      "xp": 40
+    },
+    {
+      "id": "v03-export-3",
+      "sha256": "6a5d4a2d7fe96f91b25ea859ec0a5a64f05028029e50ef48915293d05ed6bb82",
+      "version": "0.3-offline-pilot",
+      "answers": 15,
+      "coins": 0,
+      "xp": 40
+    },
+    {
+      "id": "v03-export-4",
+      "sha256": "9d1ef9937034d86178a5bbcdfa3d4c9a356fb23e1a2343f4474db30315017d76",
+      "version": "0.3-offline-pilot",
+      "answers": 21,
+      "coins": 0,
+      "xp": 40
+    },
+    {
+      "id": "v03-export-5",
+      "sha256": "7487d626ba06905be1af219985bfd59d77840cac7d2b1b30db7db45ec1be8989",
+      "version": "0.3-offline-pilot",
+      "answers": 3,
+      "coins": 0,
+      "xp": 40
+    }
+  ],
+  "rawAnswerRecords": 54,
+  "uniqueAnswers": 21,
+  "correct": 8,
+  "typedAttempts": 7,
+  "typedCorrect": 0,
+  "independentParticipants": "not identifiable: overlapping shared-profile exports",
+  "events": [
+    {
+      "id": 0,
+      "topic": 0,
+      "type": "mc",
+      "correct": true,
+      "hint": false,
+      "sources": [
+        "v03-export-1",
+        "v03-export-2",
+        "v03-export-3",
+        "v03-export-4",
+        "v03-export-5"
+      ],
+      "secondsFromFirstEvent": 0.0
+    },
+    {
+      "id": 1,
+      "topic": 1,
+      "type": "tf",
+      "correct": true,
+      "hint": false,
+      "sources": [
+        "v03-export-1",
+        "v03-export-2",
+        "v03-export-3",
+        "v03-export-4",
+        "v03-export-5"
+      ],
+      "secondsFromFirstEvent": 11.797
+    },
+    {
+      "id": 2,
+      "topic": 5,
+      "type": "text",
+      "correct": false,
+      "hint": false,
+      "sources": [
+        "v03-export-1",
+        "v03-export-2",
+        "v03-export-3",
+        "v03-export-4",
+        "v03-export-5"
+      ],
+      "secondsFromFirstEvent": 24.559
+    },
+    {
+      "id": 0,
+      "topic": 0,
+      "type": "mc",
+      "correct": true,
+      "hint": true,
+      "sources": [
+        "v03-export-1",
+        "v03-export-2",
+        "v03-export-3",
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 213.076
+    },
+    {
+      "id": 1,
+      "topic": 1,
+      "type": "tf",
+      "correct": false,
+      "hint": false,
+      "sources": [
+        "v03-export-1",
+        "v03-export-2",
+        "v03-export-3",
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 222.646
+    },
+    {
+      "id": 2,
+      "topic": 5,
+      "type": "text",
+      "correct": false,
+      "hint": false,
+      "sources": [
+        "v03-export-1",
+        "v03-export-2",
+        "v03-export-3",
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 251.557
+    },
+    {
+      "id": 0,
+      "topic": 0,
+      "type": "mc",
+      "correct": false,
+      "hint": false,
+      "sources": [
+        "v03-export-2",
+        "v03-export-3",
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 277.667
+    },
+    {
+      "id": 1,
+      "topic": 1,
+      "type": "tf",
+      "correct": false,
+      "hint": false,
+      "sources": [
+        "v03-export-2",
+        "v03-export-3",
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 280.998
+    },
+    {
+      "id": 2,
+      "topic": 5,
+      "type": "text",
+      "correct": false,
+      "hint": false,
+      "sources": [
+        "v03-export-2",
+        "v03-export-3",
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 284.152
+    },
+    {
+      "id": 0,
+      "topic": 0,
+      "type": "mc",
+      "correct": false,
+      "hint": false,
+      "sources": [
+        "v03-export-3",
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 307.527
+    },
+    {
+      "id": 1,
+      "topic": 1,
+      "type": "tf",
+      "correct": true,
+      "hint": false,
+      "sources": [
+        "v03-export-3",
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 319.517
+    },
+    {
+      "id": 2,
+      "topic": 5,
+      "type": "text",
+      "correct": false,
+      "hint": false,
+      "sources": [
+        "v03-export-3",
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 322.906
+    },
+    {
+      "id": 0,
+      "topic": 0,
+      "type": "mc",
+      "correct": false,
+      "hint": false,
+      "sources": [
+        "v03-export-3",
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 326.956
+    },
+    {
+      "id": 1,
+      "topic": 1,
+      "type": "tf",
+      "correct": true,
+      "hint": false,
+      "sources": [
+        "v03-export-3",
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 330.708
+    },
+    {
+      "id": 2,
+      "topic": 5,
+      "type": "text",
+      "correct": false,
+      "hint": false,
+      "sources": [
+        "v03-export-3",
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 334.242
+    },
+    {
+      "id": 0,
+      "topic": 0,
+      "type": "mc",
+      "correct": false,
+      "hint": false,
+      "sources": [
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 358.404
+    },
+    {
+      "id": 1,
+      "topic": 1,
+      "type": "tf",
+      "correct": true,
+      "hint": false,
+      "sources": [
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 361.8
+    },
+    {
+      "id": 2,
+      "topic": 5,
+      "type": "text",
+      "correct": false,
+      "hint": false,
+      "sources": [
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 365.454
+    },
+    {
+      "id": 0,
+      "topic": 0,
+      "type": "mc",
+      "correct": true,
+      "hint": false,
+      "sources": [
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 381.737
+    },
+    {
+      "id": 1,
+      "topic": 1,
+      "type": "tf",
+      "correct": true,
+      "hint": false,
+      "sources": [
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 385.269
+    },
+    {
+      "id": 2,
+      "topic": 5,
+      "type": "text",
+      "correct": false,
+      "hint": false,
+      "sources": [
+        "v03-export-4"
+      ],
+      "secondsFromFirstEvent": 389.514
+    }
+  ]
+}
