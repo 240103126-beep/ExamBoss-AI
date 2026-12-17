@@ -21,6 +21,12 @@ k3s kubectl -n learnly-hostlab create secret generic postgres-auth --from-env-fi
 k3s kubectl -n learnly-hostlab create secret generic learnly-runtime --from-env-file=/etc/learnly/runtime.env --dry-run=client -o yaml | k3s kubectl apply -f -
 k3s kubectl -n learnly-hostlab create secret generic grafana-auth --from-env-file=/etc/learnly/grafana.env --dry-run=client -o yaml | k3s kubectl apply -f -
 k3s kubectl apply -f infra/hostlab/observability.yaml
+if [[ -f /etc/learnly/alerting.env ]]; then
+  k3s kubectl -n learnly-hostlab create secret generic alert-credentials --from-env-file=/etc/learnly/alerting.env --dry-run=client -o yaml | k3s kubectl apply -f -
+  k3s kubectl -n learnly-hostlab create secret generic redis-config --from-file=redis.conf=/etc/learnly/redis.conf --dry-run=client -o yaml | k3s kubectl apply -f -
+  k3s kubectl -n learnly-hostlab create secret generic alert-webhook --from-file=token=/etc/learnly/alert-webhook-token --dry-run=client -o yaml | k3s kubectl apply -f -
+  sed -e "s|IMAGE_PLACEHOLDER|$image|g" -e "s|COMMIT_PLACEHOLDER|$SOURCE_COMMIT|g" infra/hostlab/alerting.yaml | k3s kubectl apply -f -
+fi
 k3s kubectl apply -f infra/hostlab/database.yaml
 k3s kubectl -n learnly-hostlab rollout status statefulset/postgres --timeout=180s
 sed -e "s|IMAGE_PLACEHOLDER|$image|g" -e "s|MIGRATION_PLACEHOLDER|$job|g" infra/hostlab/migrate.yaml | k3s kubectl apply -f -

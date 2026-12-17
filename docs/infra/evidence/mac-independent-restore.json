@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-17T23:09:13.609Z",
+  "mode": "local-restore",
+  "backupAt": "20261217T230824Z",
+  "encryptedBytes": 225325,
+  "encryptedSha256": "b26428956aa7008398be018703f4864e71e69130b8dedf86cd7a542474e828d8",
+  "authenticatedDecryption": true,
+  "dumpAndUploadsChecksums": true,
+  "offhost": "owner Mac; private encrypted file",
+  "disposablePostgresRestore": true,
+  "independentRestore": {
+    "target": "owner Mac PostgreSQL 18, separate hardware from HostLab PostgreSQL 17",
+    "seconds": 2,
+    "counts": {
+      "profiles": 4,
+      "accounts": 4,
+      "runs": 17,
+      "orphanAccounts": 0,
+      "negativeWallets": 0
+    },
+    "referencedAvatarFiles": 1,
+    "productionReplaced": false
+  },
+  "limits": "Key is separate from the VPS but stored alongside this local copy; automatic copies require the owner Mac to be awake and online; VPS-only loss is covered, loss of both machines is not."
+}

@@ -29,6 +29,8 @@
     "@opentelemetry/exporter-trace-otlp-http": "^0.303.0",
     "@opentelemetry/sdk-metrics": "^3.2.0",
     "@opentelemetry/sdk-node": "^0.303.0",
+    "bullmq": "^6.7.15",
+    "ioredis": "^6.2.0",
     "mammoth": "1.13.1",
     "pdfjs-dist": "6.5.438",
     "pg": "^8.23.1"

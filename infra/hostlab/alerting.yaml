@@ -1,0 +1,146 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: redis-data, namespace: learnly-hostlab}
+spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 1Gi}}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: redis, namespace: learnly-hostlab}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: redis}}
+  template:
+    metadata: {labels: {app: redis}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsUser: 999, runAsGroup: 999, fsGroup: 999}
+      containers:
+      - name: redis
+        image: redis:8.2-alpine
+        command: [redis-server, /private/redis.conf]
+        resources: {requests: {cpu: 25m, memory: 64Mi}, limits: {cpu: 250m, memory: 192Mi}}
+        securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+        readinessProbe: {tcpSocket: {port: 6379}, periodSeconds: 5}
+        volumeMounts:
+        - {name: data, mountPath: /data}
+        - {name: config, mountPath: /private, readOnly: true}
+      volumes:
+      - {name: data, persistentVolumeClaim: {claimName: redis-data}}
+      - {name: config, secret: {secretName: redis-config, defaultMode: 288}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: redis, namespace: learnly-hostlab}
+spec: {selector: {app: redis}, ports: [{port: 6379, targetPort: 6379}]}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: alertmanager-config, namespace: learnly-hostlab}
+data:
+  alertmanager.yml: |
+    global:
+      resolve_timeout: 1m
+    route:
+      receiver: learnly-phone
+      group_by: [alertname, drill]
+      group_wait: 5s
+      group_interval: 15s
+      repeat_interval: 30m
+    receivers:
+    - name: learnly-phone
+      webhook_configs:
+      - url: http://oncall:9099/alerts
+        send_resolved: true
+        http_config:
+          authorization:
+            type: Bearer
+            credentials_file: /private/token
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: alertmanager, namespace: learnly-hostlab}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: alertmanager}}
+  template:
+    metadata: {labels: {app: alertmanager}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsUser: 65534, fsGroup: 65534}
+      containers:
+      - name: alertmanager
+        image: prom/alertmanager:v0.35.1
+        args: [--config.file=/config/alertmanager.yml, --storage.path=/data, --cluster.listen-address=]
+        resources: {requests: {cpu: 25m, memory: 48Mi}, limits: {cpu: 200m, memory: 128Mi}}
+        readinessProbe: {httpGet: {path: /-/ready, port: 9093}, periodSeconds: 5}
+        volumeMounts:
+        - {name: config, mountPath: /config, readOnly: true}
+        - {name: auth, mountPath: /private, readOnly: true}
+        - {name: data, mountPath: /data}
+      volumes:
+      - {name: config, configMap: {name: alertmanager-config}}
+      - {name: auth, secret: {secretName: alert-webhook, defaultMode: 288}}
+      - {name: data, emptyDir: {sizeLimit: 64Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: alertmanager, namespace: learnly-hostlab}
+spec: {selector: {app: alertmanager}, ports: [{port: 9093, targetPort: 9093}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: oncall, namespace: learnly-hostlab}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: oncall}}
+  template:
+    metadata: {labels: {app: oncall}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 1000}
+      containers:
+      - name: oncall
+        image: IMAGE_PLACEHOLDER
+        imagePullPolicy: Never
+        command: [node, runtime/oncall-server.mjs]
+        envFrom: [{secretRef: {name: alert-credentials}}]
+        env:
+        - {name: OTEL_SERVICE_NAME, value: learnly-oncall}
+        - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: 'http://otel-collector:4318'}
+        - {name: SOURCE_COMMIT, value: COMMIT_PLACEHOLDER}
+        - name: GEMINI_API_KEY
+          valueFrom: {secretKeyRef: {name: learnly-runtime, key: GEMINI_API_KEY}}
+        - name: GEMINI_MODEL
+          valueFrom: {secretKeyRef: {name: learnly-runtime, key: GEMINI_MODEL}}
+        resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: 500m, memory: 256Mi}}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+        readinessProbe: {httpGet: {path: /health, port: 9099}, periodSeconds: 5}
+        livenessProbe: {httpGet: {path: /health, port: 9099}, periodSeconds: 15}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: oncall, namespace: learnly-hostlab}
+spec: {selector: {app: oncall}, ports: [{port: 9099, targetPort: 9099}]}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: private-redis, namespace: learnly-hostlab}
+spec:
+  podSelector: {matchLabels: {app: redis}}
+  policyTypes: [Ingress]
+  ingress:
+  - from: [{podSelector: {matchLabels: {app: oncall}}}]
+    ports: [{protocol: TCP, port: 6379}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: private-oncall, namespace: learnly-hostlab}
+spec:
+  podSelector: {matchLabels: {app: oncall}}
+  policyTypes: [Ingress]
+  ingress:
+  - from:
+    - {podSelector: {matchLabels: {app: alertmanager}}}
+    - {podSelector: {matchLabels: {app: prometheus}}}
+    ports: [{protocol: TCP, port: 9099}]
