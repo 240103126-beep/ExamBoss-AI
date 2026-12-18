@@ -1,0 +1,20 @@
+{
+  "source": "Owner-supplied Telegram Desktop screenshot, 18 December 2026, 04:48 local",
+  "sourceImageSHA256": "f5af6daaf020c8d74f6ee88fb8a929ec3f1825b6e1267b9a65205da689fa7f80",
+  "cropPixels": {
+    "left": 720,
+    "top": 1225,
+    "right": 2170,
+    "bottom": 1820
+  },
+  "transform": "Rectangular crop only; no text or pixels inside the crop were altered.",
+  "privacy": "Other conversations, contact sidebar and unrelated notifications excluded.",
+  "shows": [
+    "Owner feature command",
+    "Bot acknowledgment and public Issue #29 link"
+  ],
+  "limits": [
+    "A Telegram Desktop capture of the paired chat, not independent proof of the physical device used to send the command.",
+    "Shows intake only; successful code review, tests and rollout are documented separately."
+  ]
+}

@@ -70,7 +70,7 @@ npm run submission
 
 ## Scope and evidence
 
-There are 15 supplied historical written interview records, 101 anonymized competitor complaints and a snapshot of two non-test accounts reaching answered practice. These do not independently prove 20 external users, D7 retention, paid demand or three willingness-to-pay experiments. See [research provenance](docs/product/research-provenance.md).
+There are [15 supplied historical written interview records with privacy-reduced summaries](docs/product/cusdev-log.md), 101 anonymized competitor complaints and a snapshot of two non-test accounts reaching answered practice. These do not independently prove 20 external users, D7 retention, paid demand or three willingness-to-pay experiments. See [research provenance](docs/product/research-provenance.md).
 
 The [phone feature](docs/agents/PHONE_DELIVERY.md) records Issue #29 → bounded graph → reviewed PR #30, four model calls and 6,405 reported tokens. An automatic dev.learnly.kz preview remains missing. A controlled alert reached Telegram in 28 seconds; this was not a real outage. [Recovery evidence](docs/infra/backup-restore-drill.md) distinguishes drills from guarantees.
 

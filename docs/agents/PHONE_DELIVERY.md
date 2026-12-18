@@ -7,3 +7,10 @@ The initial proposal needed review: it attached the shortcut only at initial win
 The patch boundary now rejects Playwright specs outside the discovered directory. Earlier Issue #22 attempts stopped at the patch/QA boundary and are not counted as successful implementations. Production is not promoted automatically. Token values, owner chat identifiers and private model logs are not published.
 
 Live rollout subsequently verified source `f29e9b9ed36951617573518b2b9d43ba3dc311cb`: Tomorrow on desktop/mobile in all three languages, existing synthetic account/profile/avatar preserved, invalid overposting rejected. See docs/infra/evidence/final-live.json.
+
+
+## Owner-supplied chat receipt
+
+[Telegram request and Issue acknowledgment](evidence/phone-request.png) is a rectangular crop of the screenshot supplied by the owner. [Crop/source provenance](evidence/phone-request-provenance.json) records its SHA-256 and pixel bounds. Other conversations and unrelated notifications are excluded. The owner authorized this public release under Issue #36.
+
+It is a Telegram Desktop view of the paired chat: it establishes the visible command and acknowledgment, not independently which physical device sent it. The visible intake receipt does not replace the linked PR, QA and rollout evidence above. No model token, bot token or chat identifier is published.
