@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-18T03:02:07.855Z",
+  "base": "https://nurmakhanulyadil.hlab.kz",
+  "checks": [
+    "existing account login",
+    "Tomorrow desktop/mobile",
+    "Russian English Kazakh labels",
+    "profile-local date navigation"
+  ],
+  "result": "pass",
+  "sourceCommit": "f29e9b9ed36951617573518b2b9d43ba3dc311cb",
+  "persistenceChecks": [
+    "existing password login",
+    "profile bio survives rollout",
+    "private avatar hash unchanged"
+  ]
+}

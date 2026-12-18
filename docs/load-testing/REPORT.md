@@ -18,3 +18,19 @@ Initial suite failed its global thresholds. A low p95 at high tiers is misleadin
 Fixes: use actual study-context/lecture routes; capture browser failure screenshots and bound the browser iterations; limit browser runs to three complete flows. Rate limiting remains enabled: a distributed-user benchmark requires representative source IPs or a separately reviewed isolated benchmark configuration. Do not globally disable production protection to obtain a green chart.
 
 Not measured: DB CPU/connection saturation, memory/CPU USE, network egress, HPA replicas, cloud billing, sustained 100K concurrent sessions. Separate local smoke: 80 requests, zero errors, p95 58.61 ms; not a scale proof. Corrected CI run must be assessed separately before promotion.
+
+## PostgreSQL rerun — 18 December 2026
+
+[Actions 50187356834](https://github.com/240103126-beep/Learnly/actions/runs/50187356834), source 43a01a7. PostgreSQL 17, structural runtime guards and session-aware rate limits enabled; metered AI disabled. All seven tiers returned zero protocol HTTP errors. **The overall run failed** because Chromium timed out activating the demo at 10K and 75K tiers. Four other full browser tiers plus 1K passed, but that does not cancel failed cases. Native keyboard activation was used due to earlier k6 locator-click issues; independent Playwright mouse checks passed. Browser failures are retained, not suppressed.
+
+| Modeled DAU | API p95 ms | HTTP errors | Browser-flow failures |
+|---:|---:|---:|---:|
+| 1000 | 76.91 | 0.00% | 0 |
+| 5000 | 23.53 | 0.00% | 0 |
+| 10000 | 22.27 | 0.00% | 1 |
+| 25000 | 5.69 | 0.00% | 0 |
+| 50000 | 5.52 | 0.00% | 0 |
+| 75000 | 5.44 | 0.00% | 2 |
+| 100000 | 5.25 | 0.00% | 0 |
+
+Aggregate raw tier summaries: evidence/corrected-hybrid/. These short single-runner measurements do not certify managed-DB/HPA, sustained load, simultaneous-user capacity or successful browser journeys at every tier. The run remains a failed verification item until a corrected repeated browser benchmark succeeds.

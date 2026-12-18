@@ -1,0 +1,58 @@
+{
+  "runId": 50187356834,
+  "sourceCommit": "43a01a7d73806f484bb27efb3b1a54e2174ea161",
+  "environment": "isolated GitHub runner, PostgreSQL 17, k6 and Chromium, external AI disabled, runtime contracts and rate protection enabled",
+  "definition": "modeled daily active users, not simultaneous users",
+  "conclusion": "failed browser-flow thresholds at 10000 and 75000; all protocol HTTP error rates zero",
+  "tiers": [
+    {
+      "tier": 1000,
+      "p95ms": 76.90651029999997,
+      "errorRate": 0,
+      "checkRate": 1,
+      "browserFlowErrors": 0
+    },
+    {
+      "tier": 5000,
+      "p95ms": 23.5256847,
+      "errorRate": 0,
+      "checkRate": 1,
+      "browserFlowErrors": 0
+    },
+    {
+      "tier": 10000,
+      "p95ms": 22.27388325,
+      "errorRate": 0,
+      "checkRate": 0.9861111111111112,
+      "browserFlowErrors": 1
+    },
+    {
+      "tier": 25000,
+      "p95ms": 5.6913377999999994,
+      "errorRate": 0,
+      "checkRate": 1,
+      "browserFlowErrors": 0
+    },
+    {
+      "tier": 50000,
+      "p95ms": 5.51784985,
+      "errorRate": 0,
+      "checkRate": 1,
+      "browserFlowErrors": 0
+    },
+    {
+      "tier": 75000,
+      "p95ms": 5.4392926,
+      "errorRate": 0,
+      "checkRate": 0.9963636363636363,
+      "browserFlowErrors": 2
+    },
+    {
+      "tier": 100000,
+      "p95ms": 5.247068099999999,
+      "errorRate": 0,
+      "checkRate": 1,
+      "browserFlowErrors": 0
+    }
+  ]
+}
