@@ -1,3 +1,5 @@
+> Historical review snapshot. Subsequent current status: ../../REQUIREMENTS_STATUS.md. The scoped retrospective review documents office-hours.md, ceo-review.md, design-review.md and eng-review.md were added on 18 December; they do not establish pre-code native skill execution.
+
 # Scoped post-implementation review
 This review was conducted after existing product implementation. It is not backdated market validation or a native gstack execution transcript. See the exact installed-versus-used inventory in `docs/agents/SKILLS_INVENTORY.md`.
 

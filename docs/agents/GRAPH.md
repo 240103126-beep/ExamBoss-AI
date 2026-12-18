@@ -19,7 +19,7 @@ Run: `node --env-file=.env.local scripts/agents/graph.mjs 3`. Optional `--publis
 
 Every stage is a separate model request; no hidden auto-approval of a rejected plan. Dev edits are restricted to explicit source directories, 3 files and bounded bytes. QA receives an environment allowlist that omits API keys. Issue content is treated as untrusted task data. Native model calls do not execute shell commands; only vetted fixed argument arrays do. LLM output still needs code review before merging.
 
-Current limitation: there is no dev.kz deployment target. A passing graph reaches an approval/evidence state and explicitly records the missing dev deployment. It does not invent a preview URL. `telegram.mjs` supports whitelisted text-triggered intake; real bot credentials and a real phone screenshot are needed for the course proof. Voice support is not claimed.
+Current limitation: there is no dev.kz deployment target. A passing graph reaches an approval/evidence state and explicitly records the missing dev deployment. It does not invent a preview URL. `telegram.mjs` supports whitelisted text-triggered intake; the later owner text-triggered run and its limitations are recorded in PHONE_DELIVERY.md. A sanitized phone screenshot remains missing from the public grading package. Voice support is not claimed.
 
 ## Read-only incident diagnostic
-`scripts/oncall/diagnose.mjs` adds bounded AI interpretation of allowlisted alert names, with deterministic failure fallback. `docs/infra/ONCALL.md` describes the tested scope and missing live phone integration. No cluster mutation capability is exposed.
+`scripts/oncall/diagnose.mjs` adds bounded AI interpretation of allowlisted alert names, with deterministic failure fallback. `docs/infra/ONCALL.md` describes the initial responder scope. The later controlled live queue-to-phone drill is recorded in docs/infra/oncall-runbook.md. No cluster mutation capability is exposed.

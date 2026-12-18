@@ -1,5 +1,5 @@
 # Budget HostLab deployment
-This is a separate single-node deployment on the owner's existing 2-CPU/4-GB Ubuntu VPS. It preserves the original Cloudflare/D1/R2 site and does not import its user data. The provider subdomain is not a purchased .kz domain.
+This is a separate single-node deployment on the owner's existing 2-CPU/4-GB Ubuntu VPS. It preserves the original Cloudflare/D1/R2 site and does not import its user data. Production now uses https://learnly.kz; the former provider subdomain redirects there. See docs/infra/domain-https.md for the dated cutover evidence.
 
 K3s provides real Kubernetes. PostgreSQL is self-hosted with an 8-GiB PVC; private avatar uploads use a 5-GiB PVC via explicit `STORAGE_BACKEND=filesystem`. This is a budget alternative to S3, not managed object storage. Default production behavior still requires S3 unless that explicit mode is selected. Pod restarts preserve both volumes, but loss of the only VPS can lose them; local backups alone do not provide off-host disaster recovery.
 
@@ -9,7 +9,7 @@ K3s provides real Kubernetes. PostgreSQL is self-hosted with an 8-GiB PVC; priva
 
 `backup.sh`: daily local pg_dump and private-upload archive, seven-day retention. The disposable PostgreSQL restore drill was verified on the VPS. An encrypted off-host copy on the owner’s Mac was downloaded, authenticated and restored into a disposable database on the existing VPS. A separate-hardware PostgreSQL restore on the owner Mac and daily Mac scheduling were subsequently verified; see the independent restore evidence. HPA can scale API pods from one to two using the existing node; it cannot add physical capacity or make the single-node DB highly available.
 
-No managed PostgreSQL, multi-node failover, .kz purchase, large-scale capacity is implied by these manifests. Deployment evidence is recorded with its actual date, including work after the course deadline.
+The owner purchased learnly.kz and the existing VPS separately. These manifests do not establish managed PostgreSQL, multi-node failover or large-scale capacity. Deployment evidence is recorded with its actual date, including work after the course deadline.
 
 Private monitoring: Prometheus, Grafana and the OpenTelemetry Collector use ClusterIP services. Set root-only `/etc/learnly/grafana.env` with `GF_SECURITY_ADMIN_USER` and `GF_SECURITY_ADMIN_PASSWORD` before deployment. Official Caddy 2.11.9 is verified against release SHA-512 checksums and exports proxy traces internally. API exports metrics and database spans. No public monitoring ports are configured. Private phone notifications were subsequently configured and tested through the on-call queue.
 

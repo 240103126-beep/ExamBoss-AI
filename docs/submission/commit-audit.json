@@ -1,0 +1,619 @@
+{
+  "generatedAt": "2026-12-18T08:25:01.499093+00:00",
+  "auditedBase": "a6c131cdd1ef7e444a63a1fb7a6778daddf2fd6e",
+  "timezoneInterpretation": "Asia/Almaty",
+  "cutoffLocal": "2026-12-17T23:59:59+05:00",
+  "cutoffUTC": "2026-12-17T18:59:59+00:00",
+  "ownerReportedLatePermission": true,
+  "permissionSource": "Owner answer in Codex chat on 18 December 2026; no independent instructor document supplied.",
+  "limits": [
+    "Original rubric does not specify timezone.",
+    "Issue references in commit subjects are not proof of labels or issue-first chronology.",
+    "The current publication commit follows this audited base.",
+    "No author or committer dates have been rewritten."
+  ],
+  "counts": {
+    "commits": 59,
+    "afterCutoff": 36
+  },
+  "firstAdded": {
+    "README.md": "81d08f890c42f4468d6235bec533c02f6fdd9447 2026-12-16T01:50:22+05:00",
+    "AGENTS.md": "2cc5139939ff259ed4fffd0f63ebd5c3b102972f 2026-12-17T19:52:24+05:00",
+    "openapi.yaml": "2cc5139939ff259ed4fffd0f63ebd5c3b102972f 2026-12-17T19:52:24+05:00",
+    "presentation/final_presentation.pdf": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3 2026-12-17T20:19:01+05:00",
+    "presentation/product-info.md": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3 2026-12-17T20:19:01+05:00",
+    "presentation/dev-info.md": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3 2026-12-17T20:19:01+05:00",
+    "presentation/infra-info.md": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3 2026-12-17T20:19:01+05:00",
+    "docs/agents/SKILLS_INVENTORY.md": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3 2026-12-17T20:19:01+05:00",
+    "docs/load-testing/REPORT.md": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3 2026-12-17T20:19:01+05:00",
+    "docs/infra/backup-restore-drill.md": "d9d1d00a7395dd1ab96ad785a799318fd7fb9d6d 2026-12-17T20:01:17+05:00",
+    "docs/submission/EVIDENCE_INDEX.md": "Not yet in the audited base; added by the publication change."
+  },
+  "commits": [
+    {
+      "sha": "81d08f890c42f4468d6235bec533c02f6fdd9447",
+      "authorDate": "2026-12-16T01:50:22+05:00",
+      "committerDate": "2026-12-16T01:50:22+05:00",
+      "subject": "Update Site source",
+      "afterCutoff": false,
+      "issueReferences": []
+    },
+    {
+      "sha": "a5675efa61f0d72bf304ef4e05ded4531e8c4021",
+      "authorDate": "2026-12-16T01:51:34+05:00",
+      "committerDate": "2026-12-16T01:51:34+05:00",
+      "subject": "Update Site source",
+      "afterCutoff": false,
+      "issueReferences": []
+    },
+    {
+      "sha": "0379e1a1919117835fb71cd59701653b7ecc5168",
+      "authorDate": "2026-12-16T02:51:53+05:00",
+      "committerDate": "2026-12-16T02:51:53+05:00",
+      "subject": "Update Site source",
+      "afterCutoff": false,
+      "issueReferences": []
+    },
+    {
+      "sha": "9c0210433512433df5654e2c027ef5b677966988",
+      "authorDate": "2026-12-16T02:53:14+05:00",
+      "committerDate": "2026-12-16T02:53:14+05:00",
+      "subject": "Update Site source",
+      "afterCutoff": false,
+      "issueReferences": []
+    },
+    {
+      "sha": "7405f8d45e6c512166159fdd051322d8b694126e",
+      "authorDate": "2026-12-16T03:56:34+05:00",
+      "committerDate": "2026-12-16T03:56:34+05:00",
+      "subject": "Update Site source",
+      "afterCutoff": false,
+      "issueReferences": []
+    },
+    {
+      "sha": "fc76553786e207eaa76f7fb282e6a11c7400ad46",
+      "authorDate": "2026-12-16T13:49:27+05:00",
+      "committerDate": "2026-12-16T13:49:27+05:00",
+      "subject": "Update Site source",
+      "afterCutoff": false,
+      "issueReferences": []
+    },
+    {
+      "sha": "2018cd0a07376fa917336ae4cd63060aa0e4f5f4",
+      "authorDate": "2026-12-17T15:05:23+05:00",
+      "committerDate": "2026-12-17T15:05:23+05:00",
+      "subject": "Update Site source",
+      "afterCutoff": false,
+      "issueReferences": []
+    },
+    {
+      "sha": "51d1a1bafaabaf1710f5b72cb0f65d62c5b85833",
+      "authorDate": "2026-12-17T16:18:13+05:00",
+      "committerDate": "2026-12-17T16:18:13+05:00",
+      "subject": "Update Site source",
+      "afterCutoff": false,
+      "issueReferences": []
+    },
+    {
+      "sha": "08c5ebab92f0ce4fad40d949f4bc0d137135cf31",
+      "authorDate": "2026-12-17T16:56:35+05:00",
+      "committerDate": "2026-12-17T16:56:35+05:00",
+      "subject": "Update Site source",
+      "afterCutoff": false,
+      "issueReferences": []
+    },
+    {
+      "sha": "7a02250fb425c2a1b6b2f1d51951e158e52e3d4e",
+      "authorDate": "2026-12-17T17:11:34+05:00",
+      "committerDate": "2026-12-17T17:11:34+05:00",
+      "subject": "Update Site source",
+      "afterCutoff": false,
+      "issueReferences": []
+    },
+    {
+      "sha": "4f5fd51e67175f1d66668998309cd10d5a3f36f8",
+      "authorDate": "2026-12-17T17:19:54+05:00",
+      "committerDate": "2026-12-17T17:19:54+05:00",
+      "subject": "Update Site source",
+      "afterCutoff": false,
+      "issueReferences": []
+    },
+    {
+      "sha": "2cc5139939ff259ed4fffd0f63ebd5c3b102972f",
+      "authorDate": "2026-12-17T19:52:24+05:00",
+      "committerDate": "2026-12-17T19:52:24+05:00",
+      "subject": "Restore research evidence and establish contract and portable runtime checks; Refs #1, Refs #2, Refs #3, Refs #5",
+      "afterCutoff": false,
+      "issueReferences": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ]
+    },
+    {
+      "sha": "89d6d06092c6ceccb3cab6c09029c130b4475394",
+      "authorDate": "2026-12-17T19:55:25+05:00",
+      "committerDate": "2026-12-17T19:55:25+05:00",
+      "subject": "Add bounded isolated agent graph and three domain skills; Refs #3",
+      "afterCutoff": false,
+      "issueReferences": [
+        "3"
+      ]
+    },
+    {
+      "sha": "d9d1d00a7395dd1ab96ad785a799318fd7fb9d6d",
+      "authorDate": "2026-12-17T20:01:17+05:00",
+      "committerDate": "2026-12-17T20:01:17+05:00",
+      "subject": "Add hybrid load, infrastructure configuration and real graph evidence; fix CI selectors; Refs #2, Refs #3, Refs #4, Refs #5",
+      "afterCutoff": false,
+      "issueReferences": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "sha": "800be0adffed821b8d84e70640a0109e30307084",
+      "authorDate": "2026-12-17T20:15:43+05:00",
+      "committerDate": "2026-12-17T20:15:43+05:00",
+      "subject": "Ground AI questions in lecture sources and add resilient references; fix security and load checks; Refs #2, Refs #4, Refs #5",
+      "afterCutoff": false,
+      "issueReferences": [
+        "2",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "sha": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3",
+      "authorDate": "2026-12-17T20:19:01+05:00",
+      "committerDate": "2026-12-17T20:19:01+05:00",
+      "subject": "Document measured evidence and defense package; repair metrics and harden image; Refs #1, Refs #3, Refs #4, Refs #5, Refs #6",
+      "afterCutoff": false,
+      "issueReferences": [
+        "1",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "sha": "f3144d6d2857f1eea360408911ecf0ee38ec6dc3",
+      "authorDate": "2026-12-17T20:21:05+05:00",
+      "committerDate": "2026-12-17T20:21:05+05:00",
+      "subject": "Align hybrid browser login with observed UI and retain diagnostic screenshots; Refs #4",
+      "afterCutoff": false,
+      "issueReferences": [
+        "4"
+      ]
+    },
+    {
+      "sha": "a02b6b86705f3cbb46560e5de0cf802482f6a962",
+      "authorDate": "2026-12-17T20:23:17+05:00",
+      "committerDate": "2026-12-17T20:23:17+05:00",
+      "subject": "Add read-only AI incident diagnostic and RED USE dashboard template; Refs #3, Refs #5, Refs #6",
+      "afterCutoff": false,
+      "issueReferences": [
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "sha": "7fb8f768f3a18d7af9a7804702a63a87eaefe1e1",
+      "authorDate": "2026-12-17T20:27:04+05:00",
+      "committerDate": "2026-12-17T20:27:04+05:00",
+      "subject": "Verify isolated PostgreSQL backup restore and actual synthetic AI triage; Refs #5, Refs #6",
+      "afterCutoff": false,
+      "issueReferences": [
+        "5",
+        "6"
+      ]
+    },
+    {
+      "sha": "47c423498cdbc78dba06f61c2e53688854f11b25",
+      "authorDate": "2026-12-17T20:53:09+05:00",
+      "committerDate": "2026-12-17T20:53:09+05:00",
+      "subject": "Record availability of all historical interviews with public aggregate only; Refs #1, Refs #6",
+      "afterCutoff": false,
+      "issueReferences": [
+        "1",
+        "6"
+      ]
+    },
+    {
+      "sha": "0bf6f1a7232f13535bc2d23378cda1b761c838c7",
+      "authorDate": "2026-12-17T20:55:03+05:00",
+      "committerDate": "2026-12-17T20:55:03+05:00",
+      "subject": "Merge Learnly implementation and historical evidence; Refs #1, Refs #2, Refs #3, Refs #4, Refs #5, Refs #6",
+      "afterCutoff": false,
+      "issueReferences": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "sha": "5d5bdfaffe0cc795633e23cdc95c3db326b331fc",
+      "authorDate": "2026-12-17T23:22:10+05:00",
+      "committerDate": "2026-12-17T23:22:10+05:00",
+      "subject": "Update active repository references after Learnly rename; Refs #10",
+      "afterCutoff": false,
+      "issueReferences": [
+        "10"
+      ]
+    },
+    {
+      "sha": "e3c427852ca4b36f9831ed6865b1f3e0e59779cf",
+      "authorDate": "2026-12-17T23:24:12+05:00",
+      "committerDate": "2026-12-17T23:24:12+05:00",
+      "subject": "Update active Learnly repository links; Closes #10",
+      "afterCutoff": false,
+      "issueReferences": [
+        "10"
+      ]
+    },
+    {
+      "sha": "5e0318cd0b0e4f2e08e66bcb4f9d7cb997dc3791",
+      "authorDate": "2026-12-18T01:50:31+05:00",
+      "committerDate": "2026-12-18T01:50:31+05:00",
+      "subject": "Prepare bounded single-node HostLab Kubernetes deployment with persistent storage; Refs #5",
+      "afterCutoff": true,
+      "issueReferences": [
+        "5"
+      ]
+    },
+    {
+      "sha": "42efe02b01f999111a8fd0e9ec1b39d0ffded8c9",
+      "authorDate": "2026-12-18T02:18:14+05:00",
+      "committerDate": "2026-12-18T02:18:14+05:00",
+      "subject": "Verify live HostLab persistence and private monitoring; Refs #5",
+      "afterCutoff": true,
+      "issueReferences": [
+        "5"
+      ]
+    },
+    {
+      "sha": "e0243bae718a8847b50245de79df6dbb71f6965c",
+      "authorDate": "2026-12-18T02:19:35+05:00",
+      "committerDate": "2026-12-18T02:19:35+05:00",
+      "subject": "Record live deployment and remaining infrastructure limits; Refs #5",
+      "afterCutoff": true,
+      "issueReferences": [
+        "5"
+      ]
+    },
+    {
+      "sha": "b1a3d412745f13f6a937f32d1787d66264e9d257",
+      "authorDate": "2026-12-18T02:20:17+05:00",
+      "committerDate": "2026-12-18T02:20:17+05:00",
+      "subject": "Retry readiness while Kubernetes service endpoints converge; Refs #5",
+      "afterCutoff": true,
+      "issueReferences": [
+        "5"
+      ]
+    },
+    {
+      "sha": "5a89a6333b3fe45d5d232e8ec6b49a3b5bc70081",
+      "authorDate": "2026-12-18T02:22:10+05:00",
+      "committerDate": "2026-12-18T02:22:10+05:00",
+      "subject": "Merge pull request #14 from 240103126-beep/issue/5-hostlab-runtime",
+      "afterCutoff": true,
+      "issueReferences": []
+    },
+    {
+      "sha": "bfa6a41fa0f6e6344c5c18000264782c683a7595",
+      "authorDate": "2026-12-18T02:39:14+05:00",
+      "committerDate": "2026-12-18T02:39:14+05:00",
+      "subject": "Accept full twelve-character friend codes without truncation; Refs #15",
+      "afterCutoff": true,
+      "issueReferences": [
+        "15"
+      ]
+    },
+    {
+      "sha": "79f0015f27027970414af72fb507c46e94eab5bc",
+      "authorDate": "2026-12-18T02:40:49+05:00",
+      "committerDate": "2026-12-18T02:40:49+05:00",
+      "subject": "Merge pull request #16 from 240103126-beep/issue/15-friend-code",
+      "afterCutoff": true,
+      "issueReferences": []
+    },
+    {
+      "sha": "9c601cc93dd26efe061ad83cfe5a574c78ca7c89",
+      "authorDate": "2026-12-18T02:56:36+05:00",
+      "committerDate": "2026-12-18T02:56:36+05:00",
+      "subject": "Verify encrypted off-host backups and disposable recovery; Refs #17",
+      "afterCutoff": true,
+      "issueReferences": [
+        "17"
+      ]
+    },
+    {
+      "sha": "19c2ab684f176a56bf1c1a08a07715e3d29e3fca",
+      "authorDate": "2026-12-18T02:59:14+05:00",
+      "committerDate": "2026-12-18T02:59:14+05:00",
+      "subject": "Merge pull request #18 from 240103126-beep/issue/17-offhost-backup",
+      "afterCutoff": true,
+      "issueReferences": []
+    },
+    {
+      "sha": "abd2ef1c2f242e153ac1b1e695b9a0ecf745ef86",
+      "authorDate": "2026-12-18T03:02:47+05:00",
+      "committerDate": "2026-12-18T03:02:47+05:00",
+      "subject": "Add hidden Telegram setup and paired private-chat commands; Refs #19",
+      "afterCutoff": true,
+      "issueReferences": [
+        "19"
+      ]
+    },
+    {
+      "sha": "94acbf230d4f06fd1c039b000e32ff428dc066ad",
+      "authorDate": "2026-12-18T03:04:26+05:00",
+      "committerDate": "2026-12-18T03:04:26+05:00",
+      "subject": "Merge pull request #20 from 240103126-beep/issue/19-telegram-setup",
+      "afterCutoff": true,
+      "issueReferences": []
+    },
+    {
+      "sha": "36617383a6abbc4ad93d4a3009d60243311db853",
+      "authorDate": "2026-12-18T03:38:31+05:00",
+      "committerDate": "2026-12-18T03:38:31+05:00",
+      "subject": "Preserve lecture allowance on invalid AI output and suppress repeated generation; Refs #23",
+      "afterCutoff": true,
+      "issueReferences": [
+        "23"
+      ]
+    },
+    {
+      "sha": "7471d587bef6fcbd9f29eacb7cc5017381d89f49",
+      "authorDate": "2026-12-18T03:40:14+05:00",
+      "committerDate": "2026-12-18T03:40:14+05:00",
+      "subject": "Target the visible lecture upload control in browser regression; Refs #23",
+      "afterCutoff": true,
+      "issueReferences": [
+        "23"
+      ]
+    },
+    {
+      "sha": "a2f51d796d939f2c5ccac596bb0b0d4fb3a8a0e6",
+      "authorDate": "2026-12-18T03:42:41+05:00",
+      "committerDate": "2026-12-18T03:42:41+05:00",
+      "subject": "Generate disposable QA passwords and document exact scanner false positive; Refs #23",
+      "afterCutoff": true,
+      "issueReferences": [
+        "23"
+      ]
+    },
+    {
+      "sha": "7a357d79c7a5405db5e975c2e512dfa36b3e2de1",
+      "authorDate": "2026-12-18T03:44:32+05:00",
+      "committerDate": "2026-12-18T03:44:32+05:00",
+      "subject": "Merge pull request #24 from 240103126-beep/issue/23-lecture-generation",
+      "afterCutoff": true,
+      "issueReferences": []
+    },
+    {
+      "sha": "6c637095a62ffd334e6e06746b3187782fad51dc",
+      "authorDate": "2026-12-18T04:13:50+05:00",
+      "committerDate": "2026-12-18T04:13:50+05:00",
+      "subject": "Schedule independent backups and add private Redis on-call pipeline; Refs #25",
+      "afterCutoff": true,
+      "issueReferences": [
+        "25"
+      ]
+    },
+    {
+      "sha": "de50ab07d923d0bc4985ec30d693ef0235e9df6f",
+      "authorDate": "2026-12-18T04:28:00+05:00",
+      "committerDate": "2026-12-18T04:28:00+05:00",
+      "subject": "Type all exercised API operations and fix isolated benchmark and phone task boundaries; Refs #25; Refs #26; Refs #27",
+      "afterCutoff": true,
+      "issueReferences": [
+        "25",
+        "26",
+        "27"
+      ]
+    },
+    {
+      "sha": "18f621b011aef7ccf75aadfa4e66d5263dca8497",
+      "authorDate": "2026-12-18T04:33:12+05:00",
+      "committerDate": "2026-12-18T04:33:12+05:00",
+      "subject": "Bound graph repair and collect 101 substantive competitor complaints; Refs #25; Refs #27",
+      "afterCutoff": true,
+      "issueReferences": [
+        "25",
+        "27"
+      ]
+    },
+    {
+      "sha": "f372468eb08efc270a55873a6bd8dd728cb53658",
+      "authorDate": "2026-12-18T04:33:55+05:00",
+      "committerDate": "2026-12-18T04:33:55+05:00",
+      "subject": "Give graph browser checks an isolated local port; Refs #27",
+      "afterCutoff": true,
+      "issueReferences": [
+        "27"
+      ]
+    },
+    {
+      "sha": "26e5c1b3bf725659d9d5faccffea811f784e9350",
+      "authorDate": "2026-12-18T04:45:31+05:00",
+      "committerDate": "2026-12-18T04:45:31+05:00",
+      "subject": "Wait for authenticated browser navigation and enforce full-flow threshold; Refs #26",
+      "afterCutoff": true,
+      "issueReferences": [
+        "26"
+      ]
+    },
+    {
+      "sha": "fe4b80d95d777b564a466e295334b2ac045cd72d",
+      "authorDate": "2026-12-18T04:49:30+05:00",
+      "committerDate": "2026-12-18T04:49:30+05:00",
+      "subject": "Agent task: \u0414\u043e\u0431\u0430\u0432\u044c \u0432 \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0440\u044f\u0434\u043e\u043c \u0441 \u043a\u043d\u043e\u043f\u043a\u043e\u0439 \u0421\u0435\u0433\u043e\u0434\u043d\u044f \u043a\u043d\u043e\u043f\u043a\u0443 \u0417\u0430\u0432\u0442\u0440\u0430, \u043a\u043e\u0442\u043e\u0440\u0430\u044f \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u0437\u0430\u0432\u0442\u0440\u0430\u0448\u043d\u0438\u0439 \u0434\u0435\u043d\u044c. \u0421\u043e\u0445\u0440\u0430\u043d; Refs #29",
+      "afterCutoff": true,
+      "issueReferences": [
+        "29"
+      ]
+    },
+    {
+      "sha": "43a01a7d73806f484bb27efb3b1a54e2174ea161",
+      "authorDate": "2026-12-18T04:52:03+05:00",
+      "committerDate": "2026-12-18T04:52:03+05:00",
+      "subject": "Enforce runtime contracts and verify independent recovery and typed HTTP behavior; Refs #25; Refs #26",
+      "afterCutoff": true,
+      "issueReferences": [
+        "25",
+        "26"
+      ]
+    },
+    {
+      "sha": "7e7a4883ef38631e7d116c48928377f1aab4f2bf",
+      "authorDate": "2026-12-18T04:52:59+05:00",
+      "committerDate": "2026-12-18T04:52:59+05:00",
+      "subject": "Review Tomorrow shortcut lifecycle, timezone and discovered browser regression; Refs #29",
+      "afterCutoff": true,
+      "issueReferences": [
+        "29"
+      ]
+    },
+    {
+      "sha": "9a0470a5a1fd22170b76c735feb7e1f9d4978b86",
+      "authorDate": "2026-12-18T04:58:17+05:00",
+      "committerDate": "2026-12-18T04:58:17+05:00",
+      "subject": "Merge pull request #30 from 240103126-beep/issue/29-agent-2026-12-17T23-48-41-288Z-f3a989",
+      "afterCutoff": true,
+      "issueReferences": []
+    },
+    {
+      "sha": "a1085d029000b3267feba734163ec41c7070c126",
+      "authorDate": "2026-12-18T05:01:28+05:00",
+      "committerDate": "2026-12-18T05:01:28+05:00",
+      "subject": "Record reviewed phone delivery and enforce browser test discovery; Refs #25; Refs #27; Refs #29",
+      "afterCutoff": true,
+      "issueReferences": [
+        "25",
+        "27",
+        "29"
+      ]
+    },
+    {
+      "sha": "f29e9b9ed36951617573518b2b9d43ba3dc311cb",
+      "authorDate": "2026-12-18T08:00:43+05:00",
+      "committerDate": "2026-12-18T08:00:43+05:00",
+      "subject": "Preserve photo profiles under strict runtime contracts and document recovery; Refs #25; Refs #26",
+      "afterCutoff": true,
+      "issueReferences": [
+        "25",
+        "26"
+      ]
+    },
+    {
+      "sha": "9f636f35590a937da196481aab7399dc93192148",
+      "authorDate": "2026-12-18T08:01:42+05:00",
+      "committerDate": "2026-12-18T08:01:42+05:00",
+      "subject": "Scroll browser controls into view before native activation; Refs #26",
+      "afterCutoff": true,
+      "issueReferences": [
+        "26"
+      ]
+    },
+    {
+      "sha": "314e9e0eacfc184023122af02cf268430435c342",
+      "authorDate": "2026-12-18T08:04:00+05:00",
+      "committerDate": "2026-12-18T08:04:00+05:00",
+      "subject": "Publish measured load failures, live rollout evidence and revised defense; Refs #25; Refs #26; Refs #29",
+      "afterCutoff": true,
+      "issueReferences": [
+        "25",
+        "26",
+        "29"
+      ]
+    },
+    {
+      "sha": "6bd84730639c2f9e1eb02ecadf56e0d04e23cf41",
+      "authorDate": "2026-12-18T08:05:33+05:00",
+      "committerDate": "2026-12-18T08:05:33+05:00",
+      "subject": "Clarify live architecture and completion evidence; Refs #25",
+      "afterCutoff": true,
+      "issueReferences": [
+        "25"
+      ]
+    },
+    {
+      "sha": "35c40af9f7a859d880f1cbd4b846946f8f2aa713",
+      "authorDate": "2026-12-18T08:06:15+05:00",
+      "committerDate": "2026-12-18T08:06:15+05:00",
+      "subject": "Use browser native scrolling before keyboard interaction in k6; Refs #26",
+      "afterCutoff": true,
+      "issueReferences": [
+        "26"
+      ]
+    },
+    {
+      "sha": "3a6c8cc0594031331bd28c27113392bbfcaa4ca0",
+      "authorDate": "2026-12-18T08:09:44+05:00",
+      "committerDate": "2026-12-18T08:09:44+05:00",
+      "subject": "Separate native keyboard events from locator navigation waits; Refs #25; Refs #26",
+      "afterCutoff": true,
+      "issueReferences": [
+        "25",
+        "26"
+      ]
+    },
+    {
+      "sha": "c0e29d951e8ce81d355311376aab786b2a5c0865",
+      "authorDate": "2026-12-18T08:11:46+05:00",
+      "committerDate": "2026-12-18T08:11:46+05:00",
+      "subject": "Send real keyboard input without flaky locator-fill waits; Refs #26",
+      "afterCutoff": true,
+      "issueReferences": [
+        "26"
+      ]
+    },
+    {
+      "sha": "db82607404bd4f8107a7564fe67ee94a275d96f3",
+      "authorDate": "2026-12-18T08:25:59+05:00",
+      "committerDate": "2026-12-18T08:25:59+05:00",
+      "subject": "Record passing seven-tier hybrid run and final defense package; Refs #25; Refs #26; Refs #29",
+      "afterCutoff": true,
+      "issueReferences": [
+        "25",
+        "26",
+        "29"
+      ]
+    },
+    {
+      "sha": "edbab190b6246462d71cd8e461e2f5b5497035cd",
+      "authorDate": "2026-12-18T08:28:26+05:00",
+      "committerDate": "2026-12-18T08:28:26+05:00",
+      "subject": "Merge pull request #28 from 240103126-beep/issue/25-completion",
+      "afterCutoff": true,
+      "issueReferences": []
+    },
+    {
+      "sha": "51ce890572ab5e8a60e44b12550869a6f8a1e42b",
+      "authorDate": "2026-12-18T09:24:14+05:00",
+      "committerDate": "2026-12-18T09:24:14+05:00",
+      "subject": "Allow validated source citations in saved-lecture feedback; Refs #31",
+      "afterCutoff": true,
+      "issueReferences": [
+        "31"
+      ]
+    },
+    {
+      "sha": "a6c131cdd1ef7e444a63a1fb7a6778daddf2fd6e",
+      "authorDate": "2026-12-18T09:26:55+05:00",
+      "committerDate": "2026-12-18T09:26:55+05:00",
+      "subject": "Merge pull request #32 from 240103126-beep/issue/31-source-contract",
+      "afterCutoff": true,
+      "issueReferences": []
+    }
+  ]
+}

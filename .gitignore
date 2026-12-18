@@ -2,6 +2,7 @@ dist/
 site.tar.gz
 
 .env*
+!.env.example
 .dev.vars*
 node_modules/
 *.sqlite

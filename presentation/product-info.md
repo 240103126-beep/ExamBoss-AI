@@ -6,4 +6,7 @@ Evidence types are distinct: 15 supplied historical written interviews; historic
 
 Current eligible live aggregate: two non-test accounts saved lectures and reached answered practice, zero two-day practice accounts and no D7-eligible cohort. Accounts are not independently verified people. No 20-user claim, retention percentage, revenue or three independent willingness-to-pay experiments is made.
 
-Next human validation: recruit consenting external students; record anonymous first-use completion and return practice on days 2 and 7; separately offer a clearly priced pilot and record real commitments without collecting payment through this app. Publish aggregates only. Teacher must decide acceptance of work performed after the deadline. No message is sent on the team's behalf without authorization.
+Next human validation: recruit consenting external students; record anonymous first-use completion and return practice on days 2 and 7; separately offer a clearly priced pilot and record real commitments without collecting payment through this app. Publish aggregates only. The owner reports instructor permission for late improvements; actual commit dates remain visible and the instructor decides acceptance. No message is sent on the team's behalf without authorization.
+
+
+Course boundary: willingness to pay, 20 independently verified external users and mature D7 retention remain unproven. Historical evidence is not a new external-user cohort.

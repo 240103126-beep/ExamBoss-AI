@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-12-18T06:37:16.387Z",
+  "base": "https://learnly.kz",
+  "dns": {
+    "A": [
+      "157.228.75.38"
+    ]
+  },
+  "readiness": {
+    "status": 200,
+    "ok": true
+  },
+  "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "content-security-policy": null
+  },
+  "redirects": [
+    {
+      "url": "http://learnly.kz/",
+      "status": 308,
+      "location": "https://learnly.kz/"
+    },
+    {
+      "url": "https://www.learnly.kz/",
+      "status": 301,
+      "location": "https://learnly.kz/"
+    },
+    {
+      "url": "https://nurmakhanulyadil.hlab.kz/",
+      "status": 301,
+      "location": "https://learnly.kz/"
+    }
+  ],
+  "certificates": [
+    {
+      "host": "learnly.kz",
+      "trusted": true,
+      "protocol": "TLSv1.3",
+      "subjectAltName": "DNS:learnly.kz",
+      "issuer": "Let's Encrypt",
+      "validFrom": "Dec 18 05:20:49 2026 GMT",
+      "validTo": "Mar 18 05:20:48 2027 GMT",
+      "fingerprint256": "AD:84:19:55:34:60:DF:CF:66:82:17:48:37:D2:3C:5E:0A:C5:1F:9D:49:9F:BD:ED:BA:F4:80:DE:C7:91:C0:F2"
+    },
+    {
+      "host": "www.learnly.kz",
+      "trusted": true,
+      "protocol": "TLSv1.3",
+      "subjectAltName": "DNS:www.learnly.kz",
+      "issuer": "Let's Encrypt",
+      "validFrom": "Dec 18 05:20:50 2026 GMT",
+      "validTo": "Mar 18 05:20:49 2027 GMT",
+      "fingerprint256": "FB:82:40:4C:2B:E1:6E:34:5F:79:BC:F8:7B:C3:FA:4F:A2:47:17:CC:A6:85:E2:9C:2C:9E:5A:E8:01:8D:32:41"
+    }
+  ],
+  "source": "scripts/qa/verify-domain.mjs",
+  "limits": [
+    "This public check does not establish an SSL Labs grade or prove a future renewal.",
+    "Caddy automatic certificate management is configured; a future renewal has not yet occurred."
+  ]
+}

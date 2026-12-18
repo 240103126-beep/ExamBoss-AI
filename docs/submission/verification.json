@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-18T08:26:52.909044+00:00",
+  "baseCommit": "a6c131cdd1ef7e444a63a1fb7a6778daddf2fd6e",
+  "changeIssue": 34,
+  "scope": "Local working copy containing the submission-package changes; CI checks the committed PR separately.",
+  "checks": [
+    {
+      "command": "npm run check",
+      "result": "pass",
+      "includes": [
+        "build",
+        "integration and upgrade",
+        "OpenAPI contracts and generated client drift",
+        "typecheck",
+        "PostgreSQL compatibility",
+        "high-confidence source/history secret patterns",
+        "grounding",
+        "API resilience",
+        "backup restore",
+        "on-call safety",
+        "Telegram bounds",
+        "generation on SQLite and PostgreSQL",
+        "request limits",
+        "bounded agent edits"
+      ]
+    },
+    {
+      "command": "npm run validate",
+      "result": "pass"
+    },
+    {
+      "command": "npm run test:e2e",
+      "result": "pass",
+      "passed": 6,
+      "projects": [
+        "desktop",
+        "mobile"
+      ]
+    },
+    {
+      "command": "npm run submission",
+      "result": "pass",
+      "requiredPaths": 50,
+      "artifactHashes": 12
+    }
+  ],
+  "historySecrets": "High-confidence local history scanner passed; independent Gitleaks and Semgrep run in GitHub CI.",
+  "limits": [
+    "Local checks are not proof of customer traction, production capacity or a grade.",
+    "No secrets, private account data or raw interview files are included in this record."
+  ]
+}

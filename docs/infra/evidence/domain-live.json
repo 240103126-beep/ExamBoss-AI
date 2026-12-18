@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-18T06:19:45.360Z",
+  "base": "https://learnly.kz",
+  "checks": [
+    "existing account login",
+    "Tomorrow desktop/mobile",
+    "Russian English Kazakh labels",
+    "profile-local date navigation"
+  ],
+  "result": "pass",
+  "publicCheck": "domain-public.json",
+  "sslLabsReport": "ssl-labs.json",
+  "sslLabsGrade": "A+",
+  "applicationSourceCommit": "51ce890572ab5e8a60e44b12550869a6f8a1e42b",
+  "limits": [
+    "Synthetic account browser verification, not a real external-user cohort.",
+    "Operations cutover changed origin and proxy configuration, not application schema or user data."
+  ]
+}

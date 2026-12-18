@@ -18,6 +18,8 @@ jobs:
           node-version: '25'
           cache: npm
       - run: npm ci
+      - name: Verify submission files, links and artifact hashes
+        run: npm run submission
       - run: npm run check
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
