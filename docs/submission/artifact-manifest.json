@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-12-18T08:25:01.593519+00:00",
+  "issue": 34,
+  "artifacts": [
+    {
+      "path": "presentation/README.md",
+      "bytes": 1515,
+      "sha256": "07bd00571c4a3b872711fc1fbc40df4a0f2656baea75d7e39856d021ddbcad10"
+    },
+    {
+      "path": "presentation/dev-info.md",
+      "bytes": 1524,
+      "sha256": "37646ef3a8c4239c323863680da41f679c9ed6153d7a5f285a9fa6d72aab5a7c"
+    },
+    {
+      "path": "presentation/dev-info.pdf",
+      "bytes": 64769,
+      "sha256": "22c48a335823d998b8df0f70a9944150a8c0c61105149d70b65be723482d1068"
+    },
+    {
+      "path": "presentation/final_presentation.pdf",
+      "bytes": 748980,
+      "sha256": "0013f78511bd5de37afe4c0c5a81ea5f2b49477758c5409bab98679ca00aca65"
+    },
+    {
+      "path": "presentation/final_presentation.pptx",
+      "bytes": 1281326,
+      "sha256": "b1363317f46760bb50d0458b79a8daa467344aef40afa6c217fe20abd8a9e10c"
+    },
+    {
+      "path": "presentation/infra-info.md",
+      "bytes": 1905,
+      "sha256": "6bee2a974c297184544a312c846da526fba15964621191ce95631e3a4182faf8"
+    },
+    {
+      "path": "presentation/infra-info.pdf",
+      "bytes": 65201,
+      "sha256": "b6139fa561e33d3ff5d0a0c5fb139e1d43696fad39bf617baedb2278135e001b"
+    },
+    {
+      "path": "presentation/product-info.md",
+      "bytes": 1620,
+      "sha256": "4d976b565f86de04cf8ab393a5153b55efac823ee334cc88871ad8cfde1e67ed"
+    },
+    {
+      "path": "presentation/product-info.pdf",
+      "bytes": 64831,
+      "sha256": "fbc94d6496186a28c20815a40cc1df5a528809a0b1964176f65ca409dc554fed"
+    },
+    {
+      "path": "presentation/speaking-notes-en.md",
+      "bytes": 8120,
+      "sha256": "0164b340a773c0b6cfcbf9bc4c10c47fca45eac540b0371ab2ce1a4df8f877ef"
+    },
+    {
+      "path": "presentation/speaking-notes-simple-en.md",
+      "bytes": 4843,
+      "sha256": "92813b486370bc48b345bea44fea65ab1d34073b3d5333b90e088017e75325d3"
+    },
+    {
+      "path": "docs/course-requirements.md",
+      "bytes": 37062,
+      "sha256": "f8a0aac2a5857dcb8bc1111957c301c649e43ac4dabbf1a493c906c031549c41"
+    }
+  ],
+  "pageCounts": {
+    "product-info.pdf": 1,
+    "infra-info.pdf": 1,
+    "final_presentation.pdf": 11,
+    "dev-info.pdf": 1
+  }
+}

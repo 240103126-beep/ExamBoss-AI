@@ -19,7 +19,8 @@
     "test:runtime-storage": "node scripts/test-runtime-storage.mjs",
     "test:offhost": "node infra/hostlab/offhost-backup.mjs --self-test",
     "test:telegram": "node scripts/test-telegram.mjs",
-    "test:generation": "node scripts/test-generation.mjs && GENERATION_DB=postgres node scripts/test-generation.mjs"
+    "test:generation": "node scripts/test-generation.mjs && GENERATION_DB=postgres node scripts/test-generation.mjs",
+    "submission": "node scripts/qa/submission.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1192.0",

@@ -50,3 +50,8 @@ Aggregate raw tier summaries for this failed run: evidence/failed-postgres-50187
 | 100000 | 3.35 | 0% | 100% | 0 |
 
 Raw aggregates: evidence/corrected-hybrid/. Source/summary: evidence/corrected-summary.json. The prior failed PostgreSQL run remains in evidence/failed-postgres-50187356834/. The model uses 60 API actions per DAU per day, 10-second ramp and 20-second hold per tier, three browser flows per tier and 60-second inter-tier pauses. This is a short single-runner, synthetic benchmark, not 100K concurrent users, real traction, cloud HPA/managed-DB capacity or sustained-load proof. External AI was disabled.
+
+
+## Detailed metrics and unresolved measurement gaps
+
+[Expanded measured table](evidence/corrected-metrics.md) and [machine-readable values](evidence/corrected-metrics.json) expose configured protocol/browser VUs, target/achieved request rate, API p50/p95 and frontend LCP/FCP/INP. p99 was not exported and is marked N/M. Browser resource-request failure rates were nonzero despite successful asserted learning flows; their exact causes are not established from aggregate data. Zero protocol errors must not be read as zero failed browser resource requests. DB CPU/connections, production pod/HPA count, cloud costs and under-load dashboard exports remain unmeasured. No before/after production bottleneck claim is inferred from the isolated harness fixes.
