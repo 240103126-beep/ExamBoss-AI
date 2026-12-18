@@ -6551,7 +6551,14 @@
             "type": "string"
           },
           "source": {
-            "type": "null"
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SourceSpan"
+              }
+            ]
           },
           "complete": {
             "type": "boolean"
@@ -10344,6 +10351,28 @@
       },
       "StateResponse": {
         "$ref": "#/components/schemas/GetApiStateResponse"
+      },
+      "SourceSpan": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "string"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "quote",
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
       }
     }
   }

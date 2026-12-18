@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {validResponse} from '../runtime/contract-boundary.mjs';
 import {sqliteD1} from '../runtime/sqlite.mjs';
 import fs from 'node:fs';
 import {postgresD1,migratePostgres} from '../runtime/postgres.mjs';
@@ -16,6 +17,7 @@ assert.equal((await call('decks',draft)).status,502);assert.equal((await DB.prep
 for(let i=0;i<15;i++)await DB.prepare("INSERT INTO ai_requests(id,owner,kind,created,status) VALUES (?,?,'generate',?,'success')").bind('legacy-'+i,owner,new Date(Date.now()-120000).toISOString()).run();
 mode='wait';const pending=call('decks',draft);while(!release)await new Promise(r=>setTimeout(r,5));const before=calls;const duplicate=await call('decks',draft);assert.equal(duplicate.error,'AI_GENERATION_PENDING');assert.equal(calls,before);mode='valid';release();const good=await pending;assert.equal(good.status,200,'Legacy invalid successes do not block real saved lectures');
 const saved=await DB.prepare('SELECT questions FROM decks WHERE id=?').bind(good.id).first();for(const q of JSON.parse(saved.questions))assert.equal(source.slice(q.source.start,q.source.end),q.source.quote);
+const groundedRun=await call('start',{deck:good.id,mode:'battle',count:5,lang:'en'});const groundedAnswer=await call('answer',{run:groundedRun.id,index:0,answer:0});const {status:answerStatus,...answerBody}=groundedAnswer;assert.equal(answerStatus,200);assert.equal(validResponse('/api/answer','POST',200,answerBody),true,'Generated lecture feedback with a source quote must satisfy the response contract');
 const again=await call('decks',draft);assert.equal(again.id,good.id);assert.equal(calls,before,'Retry returns the saved lecture without another model call');
 for(let i=0;i<6;i++)await DB.prepare("INSERT INTO ai_requests(id,owner,kind,created,status) VALUES (?,?,'generate',?,'failed')").bind('burst-'+i,owner,new Date().toISOString()).run();const burst=await call('decks',{...draft,title:'New lecture'});assert.equal(burst.error,'AI_BURST_LIMIT');assert.ok(burst.retryAfterSeconds>0&&burst.retryAfterSeconds<=60);
 await DB.prepare('DELETE FROM ai_requests').run();for(let i=0;i<14;i++)await DB.prepare('INSERT INTO decks(id,owner,title,body,questions,created,lang) VALUES (?,?,?,?,?,?,?)').bind('daily-'+i,owner,'Saved '+i,source,'[]',new Date().toISOString(),'en').run();const daily=await call('decks',{...draft,title:'Daily cap'});assert.equal(daily.error,'AI_DAILY_LIMIT');assert.ok(daily.retryAfterSeconds>0);assert.equal((await DB.prepare('SELECT count(*) AS n FROM ai_generation_locks').first()).n,0);
