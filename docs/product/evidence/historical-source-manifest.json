@@ -6,7 +6,7 @@
     {
       "sourceType": "team interview notes",
       "originalSHA256": "b6881dae0b07fc3488fa9ef69cdeaca3ba17b3d07e8a3e31137a1c8f6c0e3158",
-      "publicContent": "aggregate summary only; full records retained locally"
+      "publicContent": "Privacy-reduced structured summaries of all 15 supplied records and selected non-identifying original answer quotes in docs/product/cusdev-log.md; raw identities and full transcripts remain private."
     },
     {
       "sourceType": "team historical pilot report",

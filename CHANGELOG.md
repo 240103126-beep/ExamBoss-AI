@@ -2,6 +2,8 @@
 
 ## 2026-12-18 — late improvements (owner reports instructor permission)
 
+- Issue #36: owner-approved publication of 15 privacy-reduced interview cards and a cropped paired-chat receipt with source/crop provenance. Raw identities and internal server configuration remain private; recruitment and payment uncertainty is preserved.
+
 - Issue #31 / PR #32: failing-first regression and strict source-span contract fix for saved-lecture answer feedback; SQLite/PostgreSQL checks and live answer request passed.
 - Issue #33: connected paid learnly.kz on the existing HostLab VPS, changed APP_ORIGIN, obtained trusted certificates, and verified redirects/login. Independent SSL Labs assessment completed with A+.
 - Issue #34: published the English defense deck/PPTX, simple speech, separate grading references, rubric/evidence index and timestamp audit; synchronized current URLs and added submission-file/hash/link checks. Customer and infrastructure gaps remain explicit. No commit dates were rewritten.
