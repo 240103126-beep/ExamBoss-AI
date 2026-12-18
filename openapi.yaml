@@ -8269,7 +8269,10 @@
                 "type": "integer"
               },
               "url": {
-                "type": "null"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "hasPhoto": {
                 "type": "boolean"
@@ -9636,13 +9639,9 @@
                     "type": "integer"
                   },
                   "url": {
-                    "anyOf": [
-                      {
-                        "type": "null"
-                      },
-                      {
-                        "type": "string"
-                      }
+                    "type": [
+                      "string",
+                      "null"
                     ]
                   },
                   "hasPhoto": {
@@ -9819,13 +9818,9 @@
                       "type": "integer"
                     },
                     "url": {
-                      "anyOf": [
-                        {
-                          "type": "null"
-                        },
-                        {
-                          "type": "string"
-                        }
+                      "type": [
+                        "string",
+                        "null"
                       ]
                     },
                     "hasPhoto": {
