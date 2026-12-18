@@ -33,4 +33,20 @@ Not measured: DB CPU/connection saturation, memory/CPU USE, network egress, HPA 
 | 75000 | 5.44 | 0.00% | 2 |
 | 100000 | 5.25 | 0.00% | 0 |
 
-Aggregate raw tier summaries: evidence/corrected-hybrid/. These short single-runner measurements do not certify managed-DB/HPA, sustained load, simultaneous-user capacity or successful browser journeys at every tier. The run remains a failed verification item until a corrected repeated browser benchmark succeeds.
+Aggregate raw tier summaries for this failed run: evidence/failed-postgres-50187356834/. These short single-runner measurements do not certify managed-DB/HPA, sustained load, simultaneous-user capacity or successful browser journeys at every tier. The run remains a failed verification item until a corrected repeated browser benchmark succeeds.
+
+## Final corrected hybrid run — PASS
+
+[Actions 50215498451](https://github.com/240103126-beep/Learnly/actions/runs/50215498451), source c0e29d9. All seven tiers passed, with zero HTTP errors, zero browser-flow errors and all checks passing. Browser controls receive real native keyboard input after DOM focus/scroll; result assertions remain enabled. Earlier locator-based click/press/fill attempts were flaky. This keyboard scenario does not replace the separate Playwright mouse tests. [Grafana keyboard API](https://grafana.com/docs/k6/latest/javascript-api/k6-browser/keyboard/).
+
+| Modeled DAU | API p95 ms | HTTP errors | Checks passed | Browser-flow failures |
+|---:|---:|---:|---:|---:|
+| 1000 | 28.53 | 0% | 100% | 0 |
+| 5000 | 18.11 | 0% | 100% | 0 |
+| 10000 | 17.48 | 0% | 100% | 0 |
+| 25000 | 4.95 | 0% | 100% | 0 |
+| 50000 | 4.73 | 0% | 100% | 0 |
+| 75000 | 4.15 | 0% | 100% | 0 |
+| 100000 | 3.35 | 0% | 100% | 0 |
+
+Raw aggregates: evidence/corrected-hybrid/. Source/summary: evidence/corrected-summary.json. The prior failed PostgreSQL run remains in evidence/failed-postgres-50187356834/. The model uses 60 API actions per DAU per day, 10-second ramp and 20-second hold per tier, three browser flows per tier and 60-second inter-tier pauses. This is a short single-runner, synthetic benchmark, not 100K concurrent users, real traction, cloud HPA/managed-DB capacity or sustained-load proof. External AI was disabled.
