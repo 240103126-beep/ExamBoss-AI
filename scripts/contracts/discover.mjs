@@ -1,0 +1,6 @@
+import fs from 'node:fs';import {spawnSync} from 'node:child_process';
+fs.mkdirSync('work/private-deploy',{recursive:true,mode:0o700});
+const file='dist/server/index.js',original=fs.readFileSync(file,'utf8'),capture='work/private-deploy/contract-shapes.json';fs.rmSync(capture,{force:true});
+const instrumented=original.replace('export default{','const captureWorker={')+`\nexport default {async fetch(request,env){const copy=request.headers.get("Content-Type")?.includes("application/json")?request.clone():new Request(request.url,{method:request.method,headers:request.headers}),result=await captureWorker.fetch(request,env);await globalThis.__learnlyContractCapture(copy,result);return result}};\n`;
+try{fs.writeFileSync(file,instrumented);for(const test of ['scripts/test.mjs','scripts/test-resources.mjs','scripts/test-generation.mjs','scripts/test-contract-runtime.mjs','scripts/contracts/extras.mjs']){const r=spawnSync(process.execPath,['--import','./scripts/contracts/observe.mjs',test],{stdio:'inherit',env:process.env});if(r.status)throw Error(test+' fixture failed')}}finally{fs.writeFileSync(file,original)}
+const shapes=JSON.parse(fs.readFileSync(capture));console.log('Observed synthetic contract operations:',Object.keys(shapes).length);console.log(Object.keys(shapes).sort().join('\n'));

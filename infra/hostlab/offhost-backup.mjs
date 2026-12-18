@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
+import os from 'node:os';
 import {execFileSync} from 'node:child_process';
 
 const magic=Buffer.from('LEARNLY-BACKUP-1\n');
@@ -28,7 +29,7 @@ if(process.argv.includes('--self-test')){
   process.exit(0);
 }
 const mode=process.argv[2];
-if(!['create','verify','restore-drill'].includes(mode))throw Error('Usage: node infra/hostlab/offhost-backup.mjs create | verify FILE | restore-drill FILE');
+if(!['create','verify','restore-drill','local-restore'].includes(mode))throw Error('Usage: node infra/hostlab/offhost-backup.mjs create | verify FILE | restore-drill FILE');
 const privateDir=path.resolve('work/private-deploy'),dest=path.join(privateDir,'offhost-backups');
 fs.mkdirSync(dest,{recursive:true,mode:0o700});fs.chmodSync(dest,0o700);
 const keyPath=path.join(dest,'backup-key.bin');
@@ -79,6 +80,27 @@ if(mode==='restore-drill'){
   if(!result.includes('RESTORE_OK'))throw Error('Disposable restore did not confirm success');
   restored=true;
 }
-const report={at:new Date().toISOString(),mode,backupAt:stamp,encryptedBytes:sealed.length,encryptedSha256:sha(sealed),authenticatedDecryption:true,dumpAndUploadsChecksums:true,offhost:'owner Mac; private encrypted file',disposablePostgresRestore:restored,limits:'Key is separate from the VPS but stored alongside this local copy; no independent recovery server or automatic off-host schedule.'};
+let independentRestore=null;
+if(mode==='local-restore'){
+  const bin=process.env.PG_BIN||'/opt/homebrew/opt/postgresql@18/bin',root=fs.mkdtempSync(path.join(privateDir,'mac-restore-')),data=path.join(root,'data'),password=crypto.randomBytes(24).toString('hex'),pw=path.join(root,'password');
+  fs.chmodSync(root,0o700);fs.writeFileSync(pw,password,{mode:0o600});
+  const port='55439',user=os.userInfo().username,clientEnv={...process.env,PGPASSWORD:password,PGHOST:'127.0.0.1',PGPORT:port,PGUSER:user,LC_ALL:'C'};
+  const pg=(name,args,input)=>run(path.join(bin,name),args,{input,env:clientEnv,maxBuffer:128*1024*1024,timeout:120000});
+  let running=false;const started=Date.now();
+  try{
+    pg('initdb',['-D',data,'--auth-host=scram-sha-256','--auth-local=trust','--pwfile='+pw,'--no-locale','-E','UTF8']);
+    fs.appendFileSync(path.join(data,'postgresql.conf'),"\nunix_socket_directories = ''\n");
+    pg('pg_ctl',['-D',data,'-l',path.join(root,'postgres.log'),'-o','-h 127.0.0.1 -p '+port,'-w','start']);running=true;
+    pg('createdb',['learnly_restore']);
+    pg('pg_restore',['--no-owner','--no-acl','--exit-on-error','-d','learnly_restore'],tar(['-xOf','-',stamp+'/postgres.dump'],plain));
+    const query="SELECT json_build_object('profiles',(SELECT count(*) FROM profiles),'accounts',(SELECT count(*) FROM accounts),'runs',(SELECT count(*) FROM runs),'orphanAccounts',(SELECT count(*) FROM accounts a LEFT JOIN profiles p ON p.id=a.profile_id WHERE p.id IS NULL),'negativeWallets',(SELECT count(*) FROM profiles WHERE coins<0));";
+    const counts=JSON.parse(pg('psql',['-d','learnly_restore','-tAc',query]).toString());assert.equal(counts.orphanAccounts,0);assert.equal(counts.negativeWallets,0);
+    const objects=path.join(root,'objects');fs.mkdirSync(objects,{mode:0o700});tar(['-xzf','-','-C',objects],tar(['-xOf','-',stamp+'/uploads.tar.gz'],plain));
+    const keys=pg('psql',['-d','learnly_restore','-tAc',"SELECT avatar_key FROM profiles WHERE avatar_key IS NOT NULL AND avatar_key<>'';"]).toString().trim().split('\n').filter(Boolean);
+    for(const key of keys){const file=path.resolve(objects,'uploads',key);assert.ok(file.startsWith(path.join(objects,'uploads')+path.sep));assert.ok(fs.existsSync(file),'Recovered avatar file must exist')}
+    independentRestore={target:'owner Mac PostgreSQL 18, separate hardware from HostLab PostgreSQL 17',seconds:Math.round((Date.now()-started)/1000),counts,referencedAvatarFiles:keys.length,productionReplaced:false};restored=true;
+  }finally{if(running)pg('pg_ctl',['-D',data,'-m','fast','-w','stop']);fs.rmSync(root,{recursive:true,force:true})}
+}
+const report={at:new Date().toISOString(),mode,backupAt:stamp,encryptedBytes:sealed.length,encryptedSha256:sha(sealed),authenticatedDecryption:true,dumpAndUploadsChecksums:true,offhost:'owner Mac; private encrypted file',disposablePostgresRestore:restored,independentRestore,limits:'Key is separate from the VPS but stored alongside this local copy; automatic copies require the owner Mac to be awake and online; VPS-only loss is covered, loss of both machines is not.'};
 fs.writeFileSync(file+'.report.json',JSON.stringify(report,null,2)+'\n',{mode:0o600});
 console.log(JSON.stringify(report,null,2));

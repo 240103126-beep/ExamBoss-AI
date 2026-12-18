@@ -28,6 +28,10 @@ spec:
         image: IMAGE_PLACEHOLDER
         imagePullPolicy: Never
         env:
+        - name: CONTRACT_ENFORCE
+          value: "1"
+        - name: TRUST_PROXY_ADDRESSES
+          value: 127.0.0.1,::1,10.42.0.1
         - name: OTEL_SERVICE_NAME
           value: learnly-hostlab
         - name: OTEL_EXPORTER_OTLP_ENDPOINT

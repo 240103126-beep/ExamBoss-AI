@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-17T23:35:37.393Z",
+  "source": "read-only aggregate of live HostLab PostgreSQL",
+  "excluded": "Known example.test, load and e2e fixture accounts",
+  "counts": {
+    "registeredAccounts": 2,
+    "accountsWithSavedLecture": 2,
+    "accountsWithAnsweredPractice": 2,
+    "accountsPractisingOnTwoDays": 0,
+    "accountsOldEnoughForDay7": 0
+  },
+  "limits": "Accounts are not independently verified people. No D7 retention is reported before an eligible cohort exists; historic interviewees are not counted as current activated accounts."
+}

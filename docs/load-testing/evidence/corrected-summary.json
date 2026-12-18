@@ -1,0 +1,58 @@
+{
+  "runId": 50215498451,
+  "sourceCommit": "c0e29d951e8ce81d355311376aab786b2a5c0865",
+  "environment": "isolated GitHub runner, PostgreSQL 17, k6 and Chromium, external AI disabled, runtime contracts and rate protection enabled",
+  "definition": "modeled daily active users, not simultaneous users",
+  "conclusion": "success; all seven tiers passed protocol and browser thresholds",
+  "tiers": [
+    {
+      "tier": 1000,
+      "p95ms": 28.525019199999992,
+      "errorRate": 0,
+      "checkRate": 1,
+      "browserFlowErrors": 0
+    },
+    {
+      "tier": 5000,
+      "p95ms": 18.110819349999996,
+      "errorRate": 0,
+      "checkRate": 1,
+      "browserFlowErrors": 0
+    },
+    {
+      "tier": 10000,
+      "p95ms": 17.48070275,
+      "errorRate": 0,
+      "checkRate": 1,
+      "browserFlowErrors": 0
+    },
+    {
+      "tier": 25000,
+      "p95ms": 4.9486269,
+      "errorRate": 0,
+      "checkRate": 1,
+      "browserFlowErrors": 0
+    },
+    {
+      "tier": 50000,
+      "p95ms": 4.727781200000001,
+      "errorRate": 0,
+      "checkRate": 1,
+      "browserFlowErrors": 0
+    },
+    {
+      "tier": 75000,
+      "p95ms": 4.1531579999999995,
+      "errorRate": 0,
+      "checkRate": 1,
+      "browserFlowErrors": 0
+    },
+    {
+      "tier": 100000,
+      "p95ms": 3.346164199999997,
+      "errorRate": 0,
+      "checkRate": 1,
+      "browserFlowErrors": 0
+    }
+  ]
+}

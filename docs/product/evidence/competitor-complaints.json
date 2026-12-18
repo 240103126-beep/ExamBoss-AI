@@ -1,0 +1,1131 @@
+{
+  "at": "2026-12-17T23:30:27.031Z",
+  "competitor": "Duolingo iOS",
+  "appId": "570060128",
+  "selection": "Recent US App Store reviews (actual collected storefront) with 1–3 stars, at least 80 characters and an explicit friction/negative cue, deduplicated by review ID. Purposive negative-review sample, not overall sentiment or Learnly demand.",
+  "method": "Deterministic keyword tagging with AI-assisted interpretation of aggregate themes; categories overlap. No author identities or verbatim review text published.",
+  "uniqueComplaints": 101,
+  "sources": [
+    {
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=570060128/sortby=mostrecent/json",
+      "sha256": "a895c75832a608bf979867be559963f59f613abed9ae19402bbac7bd685a9959",
+      "entries": 50
+    },
+    {
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "sha256": "420d8c300c3b300571012827820ef0ed89c50c7c987c9e9733ac500e700146c7",
+      "entries": 50
+    },
+    {
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=570060128/sortby=mostrecent/json",
+      "sha256": "56da7038d969128bf38d995d31467b3ca9fa6b463df8a0a9dee4ab3be2a2dba1",
+      "entries": 50
+    },
+    {
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=4/id=570060128/sortby=mostrecent/json",
+      "sha256": "dfd42c681a74a33544c3b32eaa099ea9457e2a209b7a0e72bc793491147893d9",
+      "entries": 50
+    },
+    {
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=570060128/sortby=mostrecent/json",
+      "sha256": "cb0a302ed436febf360b75b0e003d8583b3e7b365f18df8537ed59f6c6e1a32c",
+      "entries": 50
+    },
+    {
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "sha256": "35cb1a4b56d7d115bb38d47afc67717817be1ef48f2451422d51b3a5098b0e00",
+      "entries": 50
+    },
+    {
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "sha256": "e62282883127122781d9eb0c7832c429f47342beafdcc33753e6c373ddf91911",
+      "entries": 50
+    },
+    {
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=8/id=570060128/sortby=mostrecent/json",
+      "sha256": "61f9857c82b54fd13adda3ac831df70a471e74de2ab950f71aa176258b83709b",
+      "entries": 50
+    },
+    {
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=570060128/sortby=mostrecent/json",
+      "sha256": "bd762872d6fe14103527bbfdb59e45737a79836613e0c9cf63875ac004fb692e",
+      "entries": 50
+    },
+    {
+      "url": "https://itunes.apple.com/us/rss/customerreviews/page=10/id=570060128/sortby=mostrecent/json",
+      "sha256": "107035879e850325723f0caab9e3b2d633c8f97a2b41fc16d553ebe2b1a039b5",
+      "entries": 50
+    }
+  ],
+  "themeCounts": {
+    "monetization": 36,
+    "learning_mentions": 42,
+    "access_limits": 21,
+    "support": 6,
+    "pressure_retention": 15,
+    "other": 25,
+    "technical_reliability": 6
+  },
+  "complaints": [
+    {
+      "id": "6ed7eabbcca815ba",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "208d2743edfd17e073711a7c6cddce91d01af03f90a281ebaf7d2eac37c6803d",
+      "themes": [
+        "monetization",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "9b0a3af0fb03dbb0",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "c775ace5fdc5dc8bb31b6cbe26bbd574e8d25f481ee14cd0af6d5346bb95b818",
+      "themes": [
+        "access_limits",
+        "support"
+      ]
+    },
+    {
+      "id": "b317ac1b5ba3959a",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "65f2952a4e4e6699562420a35cd2f5e3133947d64c109bca610c1d2bdab05993",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "e0b66e40b572b8c0",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "fc0f2329f73dc425c1dae1c26befb31f5bd038cc21a649db144e24b859de770f",
+      "themes": [
+        "monetization",
+        "learning_mentions",
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "25c5970e6ce14848",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "62ba4335eb499fc211d7ad212c6478982558785a2700089bdfd9872549c28116",
+      "themes": [
+        "access_limits",
+        "monetization"
+      ]
+    },
+    {
+      "id": "99e9ba33b8423e6a",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "fe42b9fe94dd2adf7b73c7f71d1553e6843e8bff675d31b544f1390afc138278",
+      "themes": [
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "d05145ed98a4167b",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "ba94d4580dd962abcbf7ce8b31497700685b9269d30c65e65e3bd4d01153bb3b",
+      "themes": [
+        "access_limits",
+        "monetization",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "0ba534ed842c6f55",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "872c26c781dddd05afc054f485f246074d29fc6bd73a329f0c0b9cc79fcefbc0",
+      "themes": [
+        "access_limits",
+        "learning_mentions",
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "aa1090455b17ba86",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "799cb2703720bb6f574f3b10caf2d99db5b240572c03509833a0e8dcd2b555ba",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "7d5014af64c132eb",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "a7f76f62f7bc4626bf56ff08bf220df4c01f3d0b1283a2432aa58d3213b00eac",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "0f5ed820977ff2dc",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "f7d60d44e63cdd04eb98395f90342e6a227ba42d872436f012042d156a895ba3",
+      "themes": [
+        "learning_mentions",
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "9c77f85e5b51575b",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "3bd23effa63b4c7a4596227f2dc4a1f44727d8ea0ffa630bdaa2b40895093082",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "1666b4d8939181e9",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "b4ab02bf6f2781b2092ae2df877755e0d7b58d7bfd48de03ea02c4d6cf7e025d",
+      "themes": [
+        "access_limits",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "1ece370d49417e80",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "dc56c88484ce438b31f68d3a1d3cf3a45b5a13751ccb403153b856ee11fb9c80",
+      "themes": [
+        "access_limits"
+      ]
+    },
+    {
+      "id": "465884d6c3b79a02",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "d7cdaaada2aea4885ea7ea0d6f56c6a32500b890f53431a98523c23b5362215d",
+      "themes": [
+        "access_limits"
+      ]
+    },
+    {
+      "id": "714b44f9b08f3068",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "d33df729d221485f507d0d3977dea2c38b5b38ab46b370a7fa53a8614545eaca",
+      "themes": [
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "d352c8fb0da1fe00",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "84cbeeccc3e7f0d1071abbe0b4321598f117df69c417b4016d65208b5de7d0a2",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "ed92e2f8380ddcf4",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "d9345d7782fd37d0cba3415bcb15b351eddd2682920dad5073038313110f303f",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "2980c6820ec8ff98",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "6c748f5063a02caf3468053a783ec8310488f2a2216ce67282c36ff296a465c6",
+      "themes": [
+        "access_limits"
+      ]
+    },
+    {
+      "id": "67b9e0dcf4fd8b76",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "c8e7c41216dd1bad9a4c0fcbd60fe182e96b88a431c5a6c6d06723964e220172",
+      "themes": [
+        "access_limits",
+        "monetization"
+      ]
+    },
+    {
+      "id": "b546ccbd25da7574",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "0e49ceb5768b4eb2502e1b20c5cfdac035b110e71fb927bde18836789b282d09",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "879e251587a57167",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "97287bace5ce2cf8a7685ec8e5e19272eb9a49b4baaf2fffe4618e457747e651",
+      "themes": [
+        "learning_mentions",
+        "support"
+      ]
+    },
+    {
+      "id": "58f2af124ca2cddd",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "4bcab72aac54eebbf51869a974dc88a7915e8196e35705753645636080fb8bb0",
+      "themes": [
+        "monetization",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "40e5a0958d788ef3",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "1e968a4332450e91a8b3f60e0935212a300aa9fdd15fdcab669a00c205fb1e23",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "0e16294b3d9cca31",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "59d410f95029d72f9d28a597cee53b8f36c55e26945bf9479b93d3ac273f2154",
+      "themes": [
+        "access_limits",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "2c01b360a1309e1b",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "cfa1fe37a7e4cecd9af09db9797e381f15c48366eccb2e5d85f808878bd9ec06",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "28c9861b24fb467d",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "0c846b03d6a1b7524ab8bc79e8fcd66ba376f091598a37db9e4b94f3a2cc3644",
+      "themes": [
+        "monetization",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "980de44c438ab77e",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "34b38862c5310681906584168084eaa2201aa88764c34cd7ffc2cba5cd2010b0",
+      "themes": [
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "6bb2ef4327c6f869",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "deddad2f0ebd6afafbd6d34fe29f2b79eb46683a46fedda2d1a6f2d419eff6f4",
+      "themes": [
+        "monetization"
+      ]
+    },
+    {
+      "id": "6667eceee24478a5",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "f28ab651a4238f0547296fb32b47a31cbe41ee7b298d59e510616a5fd15937bb",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "a6619b9326ade1a5",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "a4cb0bc62060be91675b166ac61424d6522879ea857a98909e15818bfa4e179f",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "be810ee8e773fee7",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=3/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "1c37acaabe057bc76fcf6b0d67a75fb15f1db3d36280b96017900634fd8b1002",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "ba973d86e38e1b3b",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=4/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "30eeb1f89405adae5d0822c663e2ec9794351cd7e08e229e0c42409a77441689",
+      "themes": [
+        "learning_mentions",
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "63daff8059735402",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=4/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "3a42ce3a565c4106112e8eb0b64186431bc46ca3e139bc8d0dcf4e98664786a4",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "8c9945e3db2bfd8a",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=4/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "2f5ceb6e84bbc453c310f96728b977c85234b32f66c9f2e066becc9981e93d36",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "51d43878ce5a57d4",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=4/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "64d3fd460d679ed924583322e063a0966728c6833cec9aac92fc0acb481b262d",
+      "themes": [
+        "monetization",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "e2d8cbe3b4fd74a9",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=4/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "9433941fd0b4281f955a47367649414d602c68eb1ceb640739922cf07326b454",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "a90723c27646b31d",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=4/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "9c83357e3bb7e5be1d2b4aecf451c313eca94d483c10c6b994db15704465674c",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "874493677abb66b3",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=4/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "6cdb5be2abcd58c806471a104831d05e0e1ef0280688a866265ad08aa8058e67",
+      "themes": [
+        "support"
+      ]
+    },
+    {
+      "id": "a530c0b1e5f7a1d5",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "2b65f0ef23575f22472ad7343f7a9143007058ce2adc4d99fd83130a5f284b6a",
+      "themes": [
+        "monetization",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "70c4440cac43de32",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "97dd43868ce23bdd85d2703ab08d5b1a687df05ac80fda66fad320fd19701c52",
+      "themes": [
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "f55a54f9fe487a87",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "8ea8d65d06afea2410e1b87b4fdac997226d589e1ca90ca71fb3003368fef33c",
+      "themes": [
+        "technical_reliability"
+      ]
+    },
+    {
+      "id": "6c15fc38527f4848",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "ce8c5505537f647a3aad1e41906718f86bf2810f49c1f2fff8f781e74af2a049",
+      "themes": [
+        "access_limits",
+        "learning_mentions",
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "5ace91d201d3248d",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "bcec4adadec132edbe1a09809656d3ca0cd2df3111512be12cc0679507cb6d32",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "94d0e62568d2eae9",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "917dd48de83bfad738edce7eba7acc1e13247240f563fce38553b8c61da97782",
+      "themes": [
+        "access_limits",
+        "monetization",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "65ef4c01a7d3fc39",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "05be36215037b3ac2859d4543a70fd19bb473d488a588d6fe2e0bc988cd5b519",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "24c4e4b698dbb60f",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "8f381e32c63b9b57d25b6fbe99f0c27b797f00a80222d1fb4fabc694b9207ae2",
+      "themes": [
+        "monetization"
+      ]
+    },
+    {
+      "id": "48e6bfdb7026644d",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "443da957a8900841af6d8de8548f5eab5ccd93d77688f9752e4734f66d38dc62",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "ce10e3fbb8712447",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "6b35d14bd464babccdfefeace11a9eba4203f6142435dc1e324bc483f24b1e41",
+      "themes": [
+        "monetization",
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "b25446927e52e2ab",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "518290b1c65738b88465f2eab468c262cc410ef5852a68b9abe70ff26d8c488c",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "f53081a876bd1b07",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "ed862d37d2bd9a5bd0d718ded17ee091f8d9af62ec6e1c2cda485d58c4c076ab",
+      "themes": [
+        "learning_mentions",
+        "support"
+      ]
+    },
+    {
+      "id": "cff5724de4e22c28",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "08ce7beecb72e0b431ad2f3c34b616cbf3da717fa973fabf6ed5e2b2658b314e",
+      "themes": [
+        "monetization"
+      ]
+    },
+    {
+      "id": "b0b6493cb57bb025",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "8c3a91260cd70a5981b398a58cb0247e7e834538552c70ad771ef90d54a1a5ea",
+      "themes": [
+        "monetization",
+        "learning_mentions",
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "8e3f2af5c991015a",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "582d02ba411e371725c9a8fd0f284bdaa94738e192196169fcf16b7907920b15",
+      "themes": [
+        "access_limits",
+        "monetization",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "2a1e76c405d4ac6d",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "1cdb5ab0a5700c95946119670c5a406732a86cf25f51ee9082cd17c19fa3c6b0",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "0120909f108c4d73",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "f237eb11f67b6a8ea4f0d2e491311a053dfe65e0b80cf5bd6e642ce9a4a2b6ab",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "f9c29891fa648634",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "6aeadcb7f595f17080fea9882a42bc9a34bdcf55b9ea96b3272d0e6e66e22513",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "e1f542882215cc49",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "c03b075fd39369c8a2d95ecdd34de4f780dd23d0195dfc05cf46d536a503febb",
+      "themes": [
+        "access_limits",
+        "monetization"
+      ]
+    },
+    {
+      "id": "eedbdac6b68d7495",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "427302041f70cc8db94f309677a46a1d7b2c676136013bbaa0f04ef964d6aa58",
+      "themes": [
+        "monetization",
+        "technical_reliability"
+      ]
+    },
+    {
+      "id": "cef3742285c73461",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "f2eeb077908087a9b4d0a220f4d9ba3fe31a9dee0f593a611cb257a17b6a4770",
+      "themes": [
+        "access_limits",
+        "monetization",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "557e329e7e840736",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "28c1a9240b91a7966df7211a3ab9d925b29d34418c72f6109593c7d69d6617ea",
+      "themes": [
+        "technical_reliability"
+      ]
+    },
+    {
+      "id": "943a84bb59604745",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "f1f356191fbf960fd5f9f8279b7679238c74ff31678d04494b88de6c66435c88",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "4d594b5aaa438d6d",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "aa8254ff57de9481adaf6367f5a703970b00f9d53239a28305837840549bc819",
+      "themes": [
+        "access_limits",
+        "monetization",
+        "technical_reliability",
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "5d3881cb3699de5b",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "180b886e74976402697444cc8578b5f1beb5a59ea12dd5fcf207c947a9d2485a",
+      "themes": [
+        "monetization",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "fde384169254084a",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "7cd9fb8e4a15a7d4c68b578864cd9d8aed5e16e5de822804cc1f570e28693b54",
+      "themes": [
+        "technical_reliability",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "5b8407d1e858268b",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "02e492a8ddfde0f047fef30ee70d6e7b15400f9f7c8b091441831bc36a720d37",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "40fa67d70ef33477",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "8b8396a84c6594aac47d997c9842eed75c082244c69bcfbce92ee6ecb392fbe5",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "858409a12932f776",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "94ef3e9effe1b55181425a141db4b55e228b55df77697b94c84d1b155d061a1d",
+      "themes": [
+        "learning_mentions",
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "db191d3f5d6884da",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=7/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "17c905eaf861cd30eda736421126fb82ae059ebc8d41d2533b441f7ebd1aff7c",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "31535214c8eca23d",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=8/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "0f5fbc5c3e0ed756908f3bc4d8c1f53a602a939f0308de4b6102bd138e6df0e2",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "7780dc2b9cd665d9",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=8/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "e46507675cee4b0cdadb4c20c04cf3584a221e7059eabdb4e19a528aceb74d6a",
+      "themes": [
+        "monetization"
+      ]
+    },
+    {
+      "id": "4e0613fe128d7592",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=8/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "4ad4ae9e6ec702af1ebc74d13bbd653096e99b708a530a228884810c0f7a72eb",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "5d23d950c7bc7129",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=8/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "88f25f8b64f34032e840dc545d9eddd6c0d449cea221e50599a41a20eac73c29",
+      "themes": [
+        "monetization"
+      ]
+    },
+    {
+      "id": "a24fe70e04a0cb73",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=8/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "3f6bf21562da3d7fdfef9dfd77990c0abadedaf4cc769ea67120769bf257d240",
+      "themes": [
+        "access_limits",
+        "monetization"
+      ]
+    },
+    {
+      "id": "6d439680c4ec220e",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=8/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "f42d2c3b865473a32a465b548c0db0820784539a3c42f783e4aa68d5a6a75b33",
+      "themes": [
+        "monetization",
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "5d546796fc6b3d71",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=8/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "475af0f5da014cdd8ad5628d3e40a01c7476bd987afa28007185825b64cbf16f",
+      "themes": [
+        "monetization",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "0f70f93ddd6cc42f",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=8/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "1ae49484d2e5e13df4f0afc34707f2b1f61d9931eb06b36d8222807c4e6afd4a",
+      "themes": [
+        "monetization"
+      ]
+    },
+    {
+      "id": "e4b7bc6dc00e0196",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=8/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "cd9ef8b298b0cbe437c7562d9e746d15df5ed817d35783b152f4117840ffdd5e",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "a85dfd6e731c4a28",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "49e8e11e0ce41e619037925a48f46dc92f032b90bb7d87a7cccf967da928e8d1",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "de928a7eace0ec45",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "771273e2a21a46cf57c4bb667ed04efcec2ac855db551e5bbd4aa308fb10fc3b",
+      "themes": [
+        "monetization"
+      ]
+    },
+    {
+      "id": "d6e158e8537ead60",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "f0304b3cbf47b47f7ca6edbf69971c63d3885e39e541c3f40715b66ea8caf978",
+      "themes": [
+        "access_limits",
+        "monetization"
+      ]
+    },
+    {
+      "id": "bc69e0c17776cc16",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "9ef133494bc5595ea28192532c15bf071bb42ca426faf729b753053909b6275c",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "7dd65ddf9a2f1c75",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "c8f994a86ea61ef76e229990cac8e6fed93711edd22cdf9ea7e9dde6d722f913",
+      "themes": [
+        "access_limits",
+        "monetization",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "94c7c76be1a26f5a",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "e7f424faeee7c518b7689165502eddfd342f4e0aacf8e8b1c282152fae90c07b",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "2375d6059a28f5c0",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "0faa84c5ce07110798b2ccaeae43ce7bb222c009f0b1ef8c6908b6d7f9302cfc",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "06462bb0ac989e86",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "5555a97c30986b4c14dd8bbe222b5ec3739a6c1cf6367562229107b9ed3b88a9",
+      "themes": [
+        "monetization",
+        "pressure_retention"
+      ]
+    },
+    {
+      "id": "d542bf9425362a5d",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "52c0a2aa903c6f16afb50eb1f64fa21000ec216a3667ba39c3f4d856d467c93e",
+      "themes": [
+        "access_limits",
+        "monetization",
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "73e6e32a646f51fb",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "cef3f07c64c677fc160bec53ca66a13dd706831aa0e6f698d274681f8de44ace",
+      "themes": [
+        "technical_reliability",
+        "support"
+      ]
+    },
+    {
+      "id": "35c422bd6c2fa5e0",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "a48c8451c3c8344f4dda03925e0d85ae37d0611346b1adb828e1b9fa19374a8b",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "6c8dd9fce74de592",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=10/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "47636fe2885266d94e3ec7cc6bc88fc250f4f5d646bafd52aa9b6e27a15b88dd",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "e5c85ee4e163541d",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=10/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "f76d04f98b37d4a387ad04e7122ac1b9c84f53411ba6467a01a9c7bb3c498325",
+      "themes": [
+        "monetization"
+      ]
+    },
+    {
+      "id": "8fb64a64174ee27e",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=10/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "0a75b16655adae2d327cfd70cc3656012d5db2f1653fbdddc6473c65def31a58",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "07cb61e25fb5d2ce",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=10/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "9bc1d9b49f6fbd2d8b268a1b850f298ec3bc98be085a69e94fd0f337cf149601",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "bdffedcde86e4934",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=10/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "d23c0dcc34037c58fd1ea4cee9b5ae829172cf1efd9c78a7571bef0d574205a3",
+      "themes": [
+        "monetization"
+      ]
+    },
+    {
+      "id": "8e9a02117ca3d1c2",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=10/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "70353a9fa5d3f117b27bebe7a6cc9a77790f237ea776a220f70c119dfbdc1946",
+      "themes": [
+        "other"
+      ]
+    },
+    {
+      "id": "fb0660464f69df1d",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=10/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "4c2cd80fb44a2f73658b33f5bd26e25a48e8fc2cd84b05f524771066081df2b7",
+      "themes": [
+        "monetization"
+      ]
+    },
+    {
+      "id": "52ce8629c8de23e8",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=10/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "e51c579f6f8d61e622ea9a85e2cd5db56ccfb2ac7ccd332718365572f861a22c",
+      "themes": [
+        "monetization",
+        "support"
+      ]
+    },
+    {
+      "id": "01e50de8829bdfa1",
+      "rating": 2,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=10/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "6fc2be07dc971d13be9d140b5c5099b605f121dcfb80399a390fb183f09e0b83",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "b286e4055da5326b",
+      "rating": 1,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=10/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "86bd29c701561be088ee5b43de24c559baac71002ffb324ffe19903415124008",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "b500f69f7076f97b",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=10/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "104f6ee89e73c9fd247a9cb4c3f915685a3ff378586158c72bd22e22bf8ed0fa",
+      "themes": [
+        "learning_mentions"
+      ]
+    },
+    {
+      "id": "4f72a652c29a6897",
+      "rating": 3,
+      "storefront": "us",
+      "source": "https://itunes.apple.com/us/rss/customerreviews/page=10/id=570060128/sortby=mostrecent/json",
+      "contentSha256": "a09efc2cf31dfab4110bd3412c11e22ef60944da774989210728976656612cd0",
+      "themes": [
+        "access_limits"
+      ]
+    }
+  ]
+}

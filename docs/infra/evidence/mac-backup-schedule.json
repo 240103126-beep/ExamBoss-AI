@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-17T23:09:00.102Z",
+  "mode": "create",
+  "backupAt": "20261217T230859Z",
+  "encryptedBytes": 225325,
+  "encryptedSha256": "45a8a754b8f62fd7e904263d6d7979997514b9b44365e7408a6cad258b0fda2a",
+  "authenticatedDecryption": true,
+  "dumpAndUploadsChecksums": true,
+  "offhost": "owner Mac; private encrypted file",
+  "disposablePostgresRestore": false,
+  "independentRestore": null,
+  "limits": "Key is separate from the VPS but stored alongside this local copy; automatic copies require the owner Mac to be awake and online; VPS-only loss is covered, loss of both machines is not.",
+  "schedule": "macOS LaunchAgent com.learnly.offhost-backup; daily 01:15 Asia/Almaty; manually kicked scheduled service completed successfully"
+}

@@ -17,7 +17,8 @@ COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --from=build --chown=node:node /app/drizzle ./drizzle
 COPY --chown=node:node runtime ./runtime
-COPY --chown=node:node package.json ./
+COPY --chown=node:node scripts/oncall ./scripts/oncall
+COPY --chown=node:node package.json openapi.yaml ./
 USER node
 EXPOSE 8080
 CMD ["node","runtime/server.mjs"]

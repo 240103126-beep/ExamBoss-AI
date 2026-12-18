@@ -1,8 +1,7 @@
 # Development — grading reference
-Spec → contract → original skills → bounded agent graph → isolated implementation → QA → draft PR → human promotion gate.
 
-Actual graph: four separate model calls, 2228 tokens, QA passed, no deployment target available. Three validated original skills; ten upstream skills installed with honest execution inventory. 43-route OpenAPI inventory; strict core schemas, permissive remainder. Integration and PGlite PostgreSQL tests cover auth, persistence, inventory, replay and rollback. Four desktop/mobile browser cases passed in previous CI verify job.
+Vanilla JavaScript browser application and Worker-compatible service, with a Node/PostgreSQL HostLab adapter. Assembly produces worker/index.js; edit web modules, not generated output. Account isolation, wallets, forward-only migrations and original Cloudflare bindings are preserved.
 
-Gemini generation now requires a source quote that exactly matches the lecture. One real five-question smoke passed; not a broad accuracy study. Wikipedia and Open Library references are opt-in, cached and resilient. No user's lecture is automatically sent to those public APIs.
+OpenAPI describes 43 paths and 46 operations. Structural request/response validation runs on synthetic fixture exchanges and the live Node boundary; typed browser client is generated/checked. Invalid request counts and overposting return 400. Runtime response contract violations fail closed without logging private payloads. Full checks include PostgreSQL, grounding, retries/cache/circuit breaker, restore, resource behavior, security and generation deduplication/quota regressions. Six desktop/mobile browser cases cover registration, profile, practice, navigation and Tomorrow in three languages.
 
-Missing: real phone-triggered deployment, complete typed client, full native skill execution and provider dollar receipt. See docs/agents and docs/specs.
+Issues and reviewed PRs carry changes. Owner Telegram Issue #29 produced PR #30 after four model calls (6,405 reported tokens). Reviewer corrected lifecycle, language/timezone and browser-test discovery. Initial proposal was not deployment-ready; bounded patch and QA failures remain visible. No automatic production promotion or fabricated dollar cost.

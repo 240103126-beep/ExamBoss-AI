@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-17T23:43:34.794Z",
+  "scope": "synthetic queue on the live private Redis; no user jobs removed",
+  "fault": "restart Redis pod with persistent AOF PVC",
+  "queuedJobPersisted": true,
+  "recoverySeconds": 5,
+  "productionAppStopped": false
+}
