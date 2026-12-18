@@ -1,7 +1,7 @@
 // Generated from openapi.yaml. Do not edit.
 export type Error = { "error": string; "retryAfterSeconds"?: number };
 export type Question = { "prompt": string; "options": Array<string>; "type": "choice" | "truefalse" | "fill" };
-export type PostApiAnswerResponse = { "correct": boolean; "reward": number; "xp": number; "damage": number; "defeated": (null | string); "answer": number; "explanation": string; "source": null; "complete": boolean; "won": boolean; "combat": { "location": string; "campaign": number; "tour": number; "routeSize": number; "enemy": number; "hp": number; "maxHp": number; "hits": Array<number>; "limit": number; "playerHp": number; "kills": number; "won": boolean; "earned": number; "used": Array<string>; "lastAt": number; "lang": string; "petCompanion": string; "indices": Array<number>; "sourceDeck": string; "extraTime": number; "enemyType": string }; "correctCount": number; "total": number; "next": ({ "prompt": string; "options": Array<string>; "type": string } | null); "index": number };
+export type PostApiAnswerResponse = { "correct": boolean; "reward": number; "xp": number; "damage": number; "defeated": (null | string); "answer": number; "explanation": string; "source": (null | SourceSpan); "complete": boolean; "won": boolean; "combat": { "location": string; "campaign": number; "tour": number; "routeSize": number; "enemy": number; "hp": number; "maxHp": number; "hits": Array<number>; "limit": number; "playerHp": number; "kills": number; "won": boolean; "earned": number; "used": Array<string>; "lastAt": number; "lang": string; "petCompanion": string; "indices": Array<number>; "sourceDeck": string; "extraTime": number; "enemyType": string }; "correctCount": number; "total": number; "next": ({ "prompt": string; "options": Array<string>; "type": string } | null); "index": number };
 export type PostApiAnswerRequest = { "run": string; "index": number; "answer"?: number; "known"?: boolean };
 export type PostApiAuthChangeResponse = { "ok": boolean };
 export type PostApiAuthChangeRequest = { "currentPassword": string; "newPassword": string };
@@ -90,6 +90,7 @@ export type ProfileUpdate = PostApiProfileRequest;
 export type RunResponse = PostApiStartResponse;
 export type ProfileResponse = GetApiProfileResponse;
 export type StateResponse = GetApiStateResponse;
+export type SourceSpan = { "quote": string; "start": number; "end": number };
 export type ApiPath = "/api/answer" | "/api/auth/change" | "/api/auth/login" | "/api/auth/logout" | "/api/auth/platform" | "/api/auth/recover" | "/api/auth/recovery-code" | "/api/auth/register" | "/api/avatar" | "/api/challenge" | "/api/daily" | "/api/decks" | "/api/duel" | "/api/duel-answer" | "/api/duel-respond" | "/api/flip" | "/api/focus" | "/api/friends" | "/api/heartbeat" | "/api/hero" | "/api/item" | "/api/lecture" | "/api/match-answer" | "/api/match-board" | "/api/meta" | "/api/note" | "/api/pet-help" | "/api/planner" | "/api/planner/event" | "/api/preferences" | "/api/profile" | "/api/profile/avatar" | "/api/profile/contacts" | "/api/resources" | "/api/review" | "/api/run-language" | "/api/start" | "/api/state" | "/api/study-context" | "/api/timetable" | "/api/tutor" | "/api/unequip" | "/api/use-item";
 export type ApiOperations = {
 "POST /api/answer": { request: PostApiAnswerRequest; response: PostApiAnswerResponse };
