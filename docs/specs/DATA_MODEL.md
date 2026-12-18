@@ -9,3 +9,5 @@ Source of truth: ordered schema-only migrations drizzle/0000–0006. New migrati
 - avatar_uploads: upload quota and private R2 object association.
 
 Critical invariants: non-negative wallet by conditional debit, answer CAS, one award per run/claim, normalized contact uniqueness, friend-only photo reads, no planner overlap, focus owner isolation. Tests exercise all these behaviors. Do not expose raw session/account/contact rows in logs.
+
+HostLab adds PostgreSQL persistence through the compatibility adapter and private persistent avatar files. Redis contains only bounded on-call queue jobs/deduplication and sanitized operational data; it is not the source of truth for wallets, identities or lecture content. Encrypted off-host snapshots include PostgreSQL dumps and referenced private-upload files. Restore drills use disposable databases and do not replace production.

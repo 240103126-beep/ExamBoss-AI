@@ -6,7 +6,7 @@
 | Development | 43 API paths / 46 operations, strict structural OpenAPI request/response validation, typed browser client; PostgreSQL and desktop/mobile regression checks | Structural validation does not prove every business state |
 | Agents | Owner Telegram request created Issue #29; bounded four-call run, 6,405 reported tokens, draft PR #30; reviewed corrections and six browser checks | Model proposal needed reviewer corrections. No zero-touch production or dollar billing claim |
 | APIs | Gemini, Wikipedia and Open Library; retry/cache/circuit tests; generation quota regression | Long-term external-provider reliability is unmeasured |
-| Load | Seven-tier modeled-DAU k6/Chromium benchmark; original failures retained in load report | Short single-runner tests are not 100K concurrent-user or managed-cloud/HPA proof |
+| Load | Seven-tier modeled-DAU k6/Chromium benchmark; zero protocol HTTP errors, browser failures retained in load report | Short single-runner tests are not 100K concurrent-user or managed-cloud/HPA proof |
 | Infrastructure | Live HostLab K3s/PostgreSQL/TLS; private Redis/BullMQ on-call queue, Prometheus/Alertmanager/Grafana; controlled phone alert 28 seconds; encrypted scheduled Mac backup and independent restore; isolated pod recovery and Redis AOF recovery | Single VPS, Mac availability required for off-host schedule; no automatic cross-server failover or managed DB; domain excluded by owner |
 | Submission | Evidence, specs, Issues/PRs, presentation and source package | Instructor acceptance of post-deadline work; real market validation |
 

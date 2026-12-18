@@ -5,7 +5,8 @@
     "existing account login",
     "Tomorrow desktop/mobile",
     "Russian English Kazakh labels",
-    "profile-local date navigation"
+    "profile-local date navigation",
+    "live invalid overposting rejected with 400"
   ],
   "result": "pass",
   "sourceCommit": "f29e9b9ed36951617573518b2b9d43ba3dc311cb",
