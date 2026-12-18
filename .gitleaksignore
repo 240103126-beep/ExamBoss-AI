@@ -4,3 +4,7 @@
 
 # Reviewed synthetic password for isolated SQLite/PGlite regression accounts; no real credential.
 36617383a6abbc4ad93d4a3009d60243311db853:scripts/test-generation.mjs:generic-api-key:10
+
+# Public Git commit ID next to the openapi.yaml filename in the initial submission audit.
+# Verified commit 2cc5139939ff259ed4fffd0f63ebd5c3b102972f; not an API credential.
+58d95797e50ebfeaa5645bb819b1955b21386d84:docs/submission/commit-audit.json:generic-api-key:22

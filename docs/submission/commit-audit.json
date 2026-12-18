@@ -16,19 +16,62 @@
     "commits": 59,
     "afterCutoff": 36
   },
-  "firstAdded": {
-    "README.md": "81d08f890c42f4468d6235bec533c02f6fdd9447 2026-12-16T01:50:22+05:00",
-    "AGENTS.md": "2cc5139939ff259ed4fffd0f63ebd5c3b102972f 2026-12-17T19:52:24+05:00",
-    "openapi.yaml": "2cc5139939ff259ed4fffd0f63ebd5c3b102972f 2026-12-17T19:52:24+05:00",
-    "presentation/final_presentation.pdf": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3 2026-12-17T20:19:01+05:00",
-    "presentation/product-info.md": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3 2026-12-17T20:19:01+05:00",
-    "presentation/dev-info.md": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3 2026-12-17T20:19:01+05:00",
-    "presentation/infra-info.md": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3 2026-12-17T20:19:01+05:00",
-    "docs/agents/SKILLS_INVENTORY.md": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3 2026-12-17T20:19:01+05:00",
-    "docs/load-testing/REPORT.md": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3 2026-12-17T20:19:01+05:00",
-    "docs/infra/backup-restore-drill.md": "d9d1d00a7395dd1ab96ad785a799318fd7fb9d6d 2026-12-17T20:01:17+05:00",
-    "docs/submission/EVIDENCE_INDEX.md": "Not yet in the audited base; added by the publication change."
-  },
+  "firstAdded": [
+    {
+      "path": "README.md",
+      "commit": "81d08f890c42f4468d6235bec533c02f6fdd9447",
+      "committerDate": "2026-12-16T01:50:22+05:00"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "2cc5139939ff259ed4fffd0f63ebd5c3b102972f",
+      "committerDate": "2026-12-17T19:52:24+05:00"
+    },
+    {
+      "path": "openapi.yaml",
+      "commit": "2cc5139939ff259ed4fffd0f63ebd5c3b102972f",
+      "committerDate": "2026-12-17T19:52:24+05:00"
+    },
+    {
+      "path": "presentation/final_presentation.pdf",
+      "commit": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3",
+      "committerDate": "2026-12-17T20:19:01+05:00"
+    },
+    {
+      "path": "presentation/product-info.md",
+      "commit": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3",
+      "committerDate": "2026-12-17T20:19:01+05:00"
+    },
+    {
+      "path": "presentation/dev-info.md",
+      "commit": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3",
+      "committerDate": "2026-12-17T20:19:01+05:00"
+    },
+    {
+      "path": "presentation/infra-info.md",
+      "commit": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3",
+      "committerDate": "2026-12-17T20:19:01+05:00"
+    },
+    {
+      "path": "docs/agents/SKILLS_INVENTORY.md",
+      "commit": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3",
+      "committerDate": "2026-12-17T20:19:01+05:00"
+    },
+    {
+      "path": "docs/load-testing/REPORT.md",
+      "commit": "bd95a06a8b88517f1dd92d5adbe1dcf672d24ee3",
+      "committerDate": "2026-12-17T20:19:01+05:00"
+    },
+    {
+      "path": "docs/infra/backup-restore-drill.md",
+      "commit": "d9d1d00a7395dd1ab96ad785a799318fd7fb9d6d",
+      "committerDate": "2026-12-17T20:01:17+05:00"
+    },
+    {
+      "path": "docs/submission/EVIDENCE_INDEX.md",
+      "status": "Not yet in the audited base; added by the publication change."
+    }
+  ],
   "commits": [
     {
       "sha": "81d08f890c42f4468d6235bec533c02f6fdd9447",

@@ -44,7 +44,7 @@
       "artifactHashes": 12
     }
   ],
-  "historySecrets": "High-confidence local history scanner passed; independent Gitleaks and Semgrep run in GitHub CI.",
+  "historySecrets": "Official Gitleaks 8.24.3 archive checksum verified. Full reachable local Git history and current submission documents passed with zero findings after an exact fingerprint exception for a verified public Git commit ID. GitHub CI repeats full reachable-history scanning and Semgrep.",
   "limits": [
     "Local checks are not proof of customer traction, production capacity or a grade.",
     "No secrets, private account data or raw interview files are included in this record."
